@@ -1,9 +1,11 @@
+import {characterName,showCharacter} from './character-pool.mjs';
 import {createIntroSequence} from './intro-sequence.mjs?v=20261108-day13';
 import {revealTheme,REVEAL_TIMING} from './reveal-theme.mjs?v=20261108-day13';
+import {R4_TIMING,R4_PHASES} from './r4-cutscene.mjs?v=20261111-r4';
 
 const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
 // Sole owner of intro -> card reveal -> final result. No sampling or persistence.
-export function createGachaPresentation({onStage=()=>{},onCard=()=>{},onReady=()=>{},onFinish=()=>{},onError=()=>{},timing,revealTiming=REVEAL_TIMING,schedule=setTimeout,unschedule=clearTimeout}={}){
+export function createGachaPresentation({onStage=()=>{},onSpecial=()=>{},onCard=()=>{},onReady=()=>{},onFinish=()=>{},onError=()=>{},timing,revealTiming=REVEAL_TIMING,r4Timing=R4_TIMING,schedule=setTimeout,unschedule=clearTimeout}={}){
  let run=null,serial=0,disposed=false;
  const report=e=>{try{onError(e);}catch{}};
  function clean(r){if(r.timer!==null){unschedule(r.timer);r.timer=null;}const fn=r.cleanup;r.cleanup=null;try{fn?.();}catch(e){report(e);}}
@@ -11,6 +13,26 @@ export function createGachaPresentation({onStage=()=>{},onCard=()=>{},onReady=()
   if(!r||r.done||run!==r)return;
   r.done=true;clean(r);r.intro?.hide();
   try{onFinish(r.receipt,{reason,present,id:r.id});}catch(e){report(e);}
+ }
+ function reveal(r,index){
+  if(r.receipt.results[index]?.rarity==='R4')special(r,index,0);else card(r,index);
+ }
+ function special(r,index,step){
+  if(disposed||r.done||run!==r)return;
+  const token=++r.cardToken;clean(r);
+  const phase=R4_PHASES[step];
+  if(!phase){card(r,index);return;}
+  r.index=index;r.phase='r4-'+phase;r.ready=false;
+  const current=()=>!disposed&&run===r&&!r.done&&r.cardToken===token;
+  const fail=e=>{if(current()){report(e);finish(r,'error');}};
+  try{
+   const duration=r4Timing[phase];
+   if(!Number.isFinite(duration)||duration<0)throw Error('Invalid R4 timing');
+   const cleanup=onSpecial(phase,r.receipt.results[index],{index,total:r.receipt.results.length,duration,fail});
+   if(!current()){cleanup?.();return;}
+   r.cleanup=cleanup;
+   r.timer=schedule(()=>{if(current()){r.timer=null;special(r,index,step+1);}},duration);
+  }catch(e){fail(e);}
  }
  function card(r,index){
   if(disposed||r.done||run!==r)return;
@@ -39,12 +61,12 @@ export function createGachaPresentation({onStage=()=>{},onCard=()=>{},onReady=()
     onStage:(...args)=>onStage(...args),
     onFinish:(_receipt,{reason,present})=>{
      if(run!==r||r.done||disposed)return;
-     if(reason==='complete'&&r.receipt.results.length)card(r,0);else finish(r,reason,present);
+     if(reason==='complete'&&r.receipt.results.length)reveal(r,0);else finish(r,reason,present);
     }});
    r.intro.start(r.receipt);return true;
   },
   next(){const r=run;if(!r||r.done||!r.ready||r.phase!=='card')return false;r.ready=false;
-   if(r.index+1===r.receipt.results.length)finish(r,'complete');else card(r,r.index+1);return true;},
+   if(r.index+1===r.receipt.results.length)finish(r,'complete');else reveal(r,r.index+1);return true;},
   skip(){finish(run,'skip');},hide(){finish(run,'hidden',false);},
   syncMotion(enabled){if(!enabled)finish(run,'reduced-motion');},
   destroy(){if(disposed)return;disposed=true;finish(run,'destroyed',false);run?.intro?.destroy();}
@@ -69,8 +91,8 @@ export function createCardRevealView(doc,{onNext=()=>{}}={}){
   element.dataset.rarity=theme.key;card.style.setProperty('--reveal-accent',theme.accent);card.style.setProperty('--reveal-light',theme.light);
   const id=typeof result?.cardId==='string'?result.cardId:'카드 ID 확인 불가';
   const rarity=typeof result?.rarity==='string'?result.rarity:'희귀도 확인 불가';
-  q('.gacha-reveal-rarity').textContent=rarity;q('.gacha-reveal-id').textContent=id;
-  q('.gacha-reveal-progress').textContent=`${index+1} / ${total} · ${rarity} · ${id}`;
+  q('.gacha-reveal-rarity').textContent=rarity;q('.gacha-reveal-id').textContent=characterName(id);showCharacter(q('.gacha-reveal-symbol'),id);
+  q('.gacha-reveal-progress').textContent=`${index+1} / ${total} · ${rarity} · ${characterName(id)}`;
   next.textContent=index+1===total?'결과 확인':'다음 카드';next.disabled=true;
   let cancelled=false;const animations=[];
   cleanup=()=>{if(cancelled)return;cancelled=true;for(const a of animations){try{a.cancel();}catch{}}animations.length=0;};

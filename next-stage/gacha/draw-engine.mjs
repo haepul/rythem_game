@@ -1,3 +1,4 @@
+import {seriesForVersion} from './character-pool.mjs';
 import {CARDS} from './cards.mjs?v=20261108-day13';
 import {BASIS_POINTS,validateDrawConfig} from './draw-config.mjs?v=20261108-day13';
 
@@ -6,7 +7,7 @@ function random(rng){const value=rng();if(typeof value!=='number'||!Number.isFin
 
 // Pure given the injected RNG sequence. No DOM, wallet, persistence or cost.
 // All validation happens before RNG use. A failure throws; no partial success.
-export function drawCards(config,count,{cards=CARDS,rng=Math.random}={}){
+export function drawCards(config,count,{cards=seriesForVersion(config?.version)?.cards??CARDS,rng=Math.random}={}){
  if(count!==1&&count!==10)throw new RangeError('Only 1 or 10 draws are supported.');
  if(typeof rng!=='function')throw new TypeError('RNG must be a function.');
  validateDrawConfig(config,cards);

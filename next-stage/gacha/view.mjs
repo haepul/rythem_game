@@ -1,29 +1,33 @@
+import {mountRewardWindows} from './reward-windows.mjs';
 import {BANNERS,BANNER_ART,BANNER_THEMES,validateBanners} from './banners.mjs?v=20261108-day13';
 import {BannerSelection,loadBannerArt} from './banner-selection.mjs?v=20261108-day13';
 import {bannerDetails,renderBannerDetails,mountGachaDialog} from './details.mjs?v=20261108-day13';
 import {mountWalletView} from './wallet-view.mjs?v=20261108-day13';
 import {browserWalletStore} from './wallet-storage.mjs?v=20261108-day13';
-import {mountDrawView} from './draw-view.mjs?v=20261108-day13';
+import {mountDrawView} from './draw-view.mjs?v=20261111-r4';
 import {mountInventory} from './inventory-view.mjs?v=20261108-day13';
 import {mountExchange} from './exchange-view.mjs?v=20261108-day13';
 
 // Mount once; selection updates never replace the return button or focused option.
-export function mountGachaView(root,onReturn,{banners=BANNERS,assets=BANNER_ART,walletStore,drawService,detailOptions,introOptions,revealOptions,effects=()=>!document.body.classList.contains('reduced')&&!matchMedia('(prefers-reduced-motion: reduce)').matches}={}){
+export function mountGachaView(root,onReturn,{getRecords=()=>({}),banners=BANNERS,assets=BANNER_ART,walletStore,drawService,detailOptions,introOptions,revealOptions,effects=()=>!document.body.classList.contains('reduced')&&!matchMedia('(prefers-reduced-motion: reduce)').matches}={}){
  const validated=validateBanners(banners,assets),doc=root.ownerDocument;
  root.innerHTML=`<header class="gacha-heading"><div class="gacha-heading-copy"><p class="eyebrow">RHYTHM STAGE / COLLECTION</p>
  <h1 id="gacha-title" tabindex="-1">GACHA<span aria-hidden="true">.</span></h1>
- <p>세 가지 색으로 만나는 무대 · 무료 시뮬레이션 디자인 미리보기</p></div></header>
+ <p>시리즈를 선택하면 해당 작품의 카드만 나옵니다.</p></div></header>
  <div class="gacha-panel ui-panel" id="gacha-content">
+ <nav class="live-quests" aria-label="카드 및 라이브 보상"><a class="ui-button" href="./illustrations.html">전체 카드 도감</a><a class="ui-button" data-quests href="./index.html#/quests">퀘스트</a><button type="button" class="ui-button" data-achievements>업적</button></nav>
  <div class="gacha-banner-layout"><section class="gacha-picker" aria-label="배너 선택"><p class="gacha-list-label">STAGE SELECT <span></span></p><div class="gacha-banner-list" role="group" aria-label="디자인 배너"></div></section>
  <section class="gacha-feature" aria-labelledby="gacha-banner-title"><div class="gacha-feature-copy"><p class="gacha-badge"></p><h2 id="gacha-banner-title"></h2><p class="gacha-subtitle"></p></div>
  <div class="gacha-visual"><span class="gacha-fallback" aria-hidden="true">◇</span><div class="gacha-image" aria-hidden="true"></div></div></section></div>
  <p class="gacha-config-note" hidden>일부 미리보기를 표시할 수 없어 기본 도형으로 안내합니다.</p>
- <div class="gacha-bottom"><p>독창적인 도형으로 만든 임시 배너입니다.<br>테스트 확률은 상세 안내에서 확인할 수 있습니다. 무료 시뮬레이션입니다.</p><button type="button" class="gacha-details ui-button">배너 상세 안내</button><button type="button" class="gacha-return ui-button ui-button--accent">곡 선택으로 돌아가기 <span aria-hidden="true">↗</span></button></div>
+ <div class="gacha-bottom"><p>배너별 카드 목록과 확률은 상세 안내에서 확인할 수 있습니다. 무료 시뮬레이션입니다.</p><button type="button" class="gacha-details ui-button">배너 상세 안내</button><button type="button" class="gacha-return ui-button ui-button--accent">곡 선택으로 돌아가기 <span aria-hidden="true">↗</span></button></div>
  <p class="gacha-live" aria-live="polite" aria-atomic="true"></p></div>`;
  const q=s=>root.querySelector(s),list=q('.gacha-banner-list'),feature=q('.gacha-feature'),imageHost=q('.gacha-image'),fallback=q('.gacha-fallback'),returnButton=q('.gacha-return');
+ if(doc.getElementById('quests-screen'))q('[data-quests]').href=doc.location.pathname+doc.location.search+'#/quests';
  const buttons=new Map(),failedThumbnails=new Set();let animation=null,visible=false;
  const detailModal=mountGachaDialog(root,{onVisible:()=>visible});
  const store=walletStore??browserWalletStore(doc.defaultView);
+ const rewards=mountRewardWindows(root,store,getRecords,()=>visible);
  const walletView=mountWalletView(root,{store,ownsStore:false});
  const inventory=mountInventory(root,{store});
  let drawView=null;
@@ -70,9 +74,9 @@ export function mountGachaView(root,onReturn,{banners=BANNERS,assets=BANNER_ART,
  };
  detailsButton.addEventListener('click',showDetails);
  return {errors:validated.errors,get selectedBannerId(){return selection.selectedBannerId;},
-  closeDialogs(){detailModal.close(false);walletView.closeDialogs();drawView.closeDialogs();inventory.close();exchange.close();},
-  setVisible(value){visible=value;inventory.setVisible(value);exchange.setVisible(value);walletView.setVisible(value);if(!visible){cancelMotion();detailModal.close(false);}else{for(const img of failedThumbnails)img.remove();failedThumbnails.clear();}selection.setVisible(visible);drawView.setVisible(value);},
+  closeDialogs(){rewards.close();detailModal.close(false);walletView.closeDialogs();drawView.closeDialogs();inventory.close();exchange.close();},
+  setVisible(value){visible=value;inventory.setVisible(value);exchange.setVisible(value);walletView.setVisible(value);if(!visible){rewards.close();cancelMotion();detailModal.close(false);}else{for(const img of failedThumbnails)img.remove();failedThumbnails.clear();}selection.setVisible(visible);drawView.setVisible(value);},
   syncMotion(){if(!effects())cancelMotion();drawView.syncMotion();},
-  destroy(){visible=false;exchange.destroy();inventory.destroy();cancelMotion();selection.destroy();detailModal.destroy();walletView.destroy();drawView.destroy();store.destroy();detailsButton.removeEventListener('click',showDetails);list.removeEventListener('click',choose);returnButton.removeEventListener('click',onReturn);for(const img of list.querySelectorAll('img'))img.onerror=null;failedThumbnails.clear();root.replaceChildren();}
+  destroy(){rewards.destroy();visible=false;exchange.destroy();inventory.destroy();cancelMotion();selection.destroy();detailModal.destroy();walletView.destroy();drawView.destroy();store.destroy();detailsButton.removeEventListener('click',showDetails);list.removeEventListener('click',choose);returnButton.removeEventListener('click',onReturn);for(const img of list.querySelectorAll('img'))img.onerror=null;failedThumbnails.clear();root.replaceChildren();}
  };
 }

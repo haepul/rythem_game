@@ -1,0 +1,965 @@
+{
+  "manifestSha256": "07690aae9e9ba1738c1f08b6cadf74c4c575e08b1b26fe3a6d9fa680d6e61f19",
+  "records": [
+    {
+      "id": "hunter-hunter-gon-r1",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-gon-r1.jpg",
+      "inputHash": "bec432876337e9f71d47dc618f19a680977de4e83169f989e65c82c803fa3ba0",
+      "outputHash": "9676d9e3e299c349995633d217af175289dfff8f0a8783c01224666b23d51946",
+      "original": "originals/hunter-hunter/hunter-hunter-gon-r1.png",
+      "originalHash": "a14e7a108b3cea11e0a169f215641d23358f9601d72393e58aef0702164d701f"
+    },
+    {
+      "id": "hunter-hunter-gon-r2",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-gon-r2.jpg",
+      "inputHash": "970a7c42bb57c3c8f5511f7deade70359a79e5e3ca4eacb5faae17cfc60f11eb",
+      "outputHash": "7cc5823511cbd849ee5a72dae772e8f7f9dba6294ea091bbfcb39690b9bbcf40",
+      "original": "originals/hunter-hunter/hunter-hunter-gon-r2.jpg",
+      "originalHash": "5a39b55fa090d1fcb989919538c8ba843e40339baa833e11acabed11725efebb"
+    },
+    {
+      "id": "hunter-hunter-gon-r3",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-gon-r3.jpg",
+      "inputHash": "ed1e4141c45fa59a40727313804667945efc87992a811e69d223cb25a08b97e6",
+      "outputHash": "cdbc908a0ae11944f9ec7cee418245af005a2ca0228889c24fc825036cc438b6",
+      "original": "originals/hunter-hunter/hunter-hunter-gon-r3.jpg",
+      "originalHash": "3936544081b8648cbf539dd1331d4fa70322fa529819551cc871cf712f76ca1f"
+    },
+    {
+      "id": "hunter-hunter-gon-r4",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-gon-r4.jpg",
+      "inputHash": "6195f4a4c95e5d2d350e0f48bbb7e3fa235256e218a7e5bb0ebd728068e5ce99",
+      "outputHash": "557e8224ac910bb7aa1b8030ccabd42b4636daf581a8cbb17148587035352f73",
+      "original": "originals/hunter-hunter/hunter-hunter-gon-r4.jpg",
+      "originalHash": "4dc892aee76bdc8ca6134d8c87df496c807a24643aa7f572bdf6fd9fba598fca"
+    },
+    {
+      "id": "hunter-hunter-killua-r1",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-killua-r1.jpg",
+      "inputHash": "547ee859e9a6422ee6166d54c35533d9f3ae04359f31dee3ce0ec40d70d75e03",
+      "outputHash": "1c60884a5818286d0285b01310f400fc5890e04917b2ef1cfb50bef0c503db03",
+      "original": "originals/hunter-hunter/hunter-hunter-killua-r1.png",
+      "originalHash": "867627e4fc56dc43dd7f1bb7ec0cd3b7eac83562bf276008773fb6d723e39fc4"
+    },
+    {
+      "id": "hunter-hunter-killua-r2",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-killua-r2.jpg",
+      "inputHash": "b8b0e4db96106c7ea1a586e98efb721d0e9ac80a88635442c2a0b7d7c3a5e6a9",
+      "outputHash": "353b7aad068b77c01d027f37ca00823ef9fc7bebcad7ab9f1f7079422602963a",
+      "original": "originals/hunter-hunter/hunter-hunter-killua-r2.jpg",
+      "originalHash": "bb0825a98186e6bc522a864746f741068c72259ea2e06e6641d756624f595f46"
+    },
+    {
+      "id": "hunter-hunter-killua-r3",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-killua-r3.jpg",
+      "inputHash": "fb4d280af87a2dd4a3a81e877d4ceee6aad5e01b07a2e6f69b9474cebff2d984",
+      "outputHash": "38aecd5cf602e5c4579f321d1e4a9d1e545a203e0cf9b2a48e5021dcc5d4a30a",
+      "original": "originals/hunter-hunter/hunter-hunter-killua-r3.jpg",
+      "originalHash": "e6f923cc51938b8dfbbb6c7085fb19c7210f48443b2ec585872315a8a16a4bbf"
+    },
+    {
+      "id": "hunter-hunter-killua-r4",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-killua-r4.jpg",
+      "inputHash": "f736d6f11532411d8d8d54073bafda3df79e05d7d5a75825c79c26a84390a5a6",
+      "outputHash": "adb8a1e1667c9d5d6fc26ce8710e10d68e7ae6869d50617ea8dc198ac7c0b16d",
+      "original": "originals/hunter-hunter/hunter-hunter-killua-r4.png",
+      "originalHash": "1e5798252bf93a1db1917f76395dbe422724241a1c0cc1a115743695e3c3ead8"
+    },
+    {
+      "id": "hunter-hunter-kurapika-r1",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-kurapika-r1.jpg",
+      "inputHash": "b7dbb49501b9b38674ab7980d15ee0eab26906c17f32499bda2def9d0f61da3d",
+      "outputHash": "9f015268d03fcc2a6eacf27e41eff99fb7541b84df685de6103aebe9e964a7b8",
+      "original": "originals/hunter-hunter/hunter-hunter-kurapika-r1.png",
+      "originalHash": "cf73891e976595f3a6197eb905effc5d135437e382d9161f5a0790546d0cebf4"
+    },
+    {
+      "id": "hunter-hunter-kurapika-r2",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-kurapika-r2.jpg",
+      "inputHash": "f22b81316a7df78c7dfbbdcef3f0bee93c0637912bbcf498db39a30e39896ad1",
+      "outputHash": "1bb00ab3cd1a81b46ae2939f2ab31cf19d2ed309e093df82786bc3b187032853",
+      "original": "originals/hunter-hunter/hunter-hunter-kurapika-r2.png",
+      "originalHash": "d122b1563392e1b659f531e047bdd0130298009bba554f3a8cfa1703d4d2fdbb"
+    },
+    {
+      "id": "hunter-hunter-kurapika-r3",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-kurapika-r3.jpg",
+      "inputHash": "0b85baf9b188852b75b0c960a00a5ecc089c496712213f8be71f0b7f60fcf4ac",
+      "outputHash": "cc124bbdf1834cf393e7fc886ecf02eaf37c63cc5902abd67bdc45ae9021cdf0",
+      "original": "originals/hunter-hunter/hunter-hunter-kurapika-r3.jpg",
+      "originalHash": "9cd5770f22c726037e956648ee1fc35fd99ea41f2f028b90de1f589c6f7a2457"
+    },
+    {
+      "id": "hunter-hunter-kurapika-r4",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-kurapika-r4.jpg",
+      "inputHash": "2b02225a7d333d4b2bba95311a6f22bd63066ddeb19f19c5ad6cdf675c2d264c",
+      "outputHash": "242cb418b4711914117db7c667f6f89b0f7be10e135fc8de56d0f26366f8f96c",
+      "original": "originals/hunter-hunter/hunter-hunter-kurapika-r4.jpg",
+      "originalHash": "20169ab8716ab2b4e1266b3ac330fe9211ce59fe881eb0d7b657455dd0b9fdcf"
+    },
+    {
+      "id": "hunter-hunter-leorio-r1",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-leorio-r1.jpg",
+      "inputHash": "0d70d47838bcdfede304adb7315303aa8917d23b38492add59c223072147d054",
+      "outputHash": "20a27e4d4f085e152a1294d8606ae5d3b7ec08c62c5ee8af8b4bddc6ac1d8291",
+      "original": "originals/hunter-hunter/hunter-hunter-leorio-r1.png",
+      "originalHash": "5259f7a35bfc17744b7f11fc3f6049aa0d1864022d9606009798403caf4d68f5"
+    },
+    {
+      "id": "hunter-hunter-leorio-r2",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-leorio-r2.jpg",
+      "inputHash": "bb2b2a943c165082b14bcb177b5cbd91ee7e9e1be78715135211eee5cfe45771",
+      "outputHash": "8520bd4c4a7818d27941220c94fe21d9300e7fcdb65425b278533a2cfb5c3340",
+      "original": "originals/hunter-hunter/hunter-hunter-leorio-r2.jpg",
+      "originalHash": "9e0bfe9431581a320f100d03e13becd7a26c761beaa2355ece14b470589fb37d"
+    },
+    {
+      "id": "hunter-hunter-leorio-r3",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-leorio-r3.jpg",
+      "inputHash": "42555f71331615ed087faa058701a7d6e49aaeac204ab7deaff81668c6d4c432",
+      "outputHash": "b209aa34986e7646d985071e5e76614198380f1fb4d88b26bd084e4937193336",
+      "original": "originals/hunter-hunter/hunter-hunter-leorio-r3.jpg",
+      "originalHash": "f1d22ce7e387c6c32f59a9a35eff7b51b9da83b5cec36abf9b2923a56ed1566c"
+    },
+    {
+      "id": "hunter-hunter-leorio-r4",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-leorio-r4.jpg",
+      "inputHash": "e68c3f9c648eff2d782fc8a4c9f03df8caaca7bcf147b21b8b29e0605b5fe948",
+      "outputHash": "835e3af09357eb813608d2f5d31f81e2eae2b0faea50d087e843c4e86dfb6780",
+      "original": "originals/hunter-hunter/hunter-hunter-leorio-r4.png",
+      "originalHash": "f0fa82e8c6d6accb22128ed75171535925d6de05087ce1b9a278b533f6aa7dd9"
+    },
+    {
+      "id": "hunter-hunter-hisoka-r1",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-hisoka-r1.jpg",
+      "inputHash": "728f1a75812d0bc56a6807294b5fd423a8b7076a651cdf6eb1e4167b0b626904",
+      "outputHash": "deb2f207fe0f658f0861d0f101fc688c7751a5eaac046b7a638752c771b34817",
+      "original": "originals/hunter-hunter/hunter-hunter-hisoka-r1.png",
+      "originalHash": "a3963b6fc0756d864b88bb86b83585c2ac0c1c4337f6abc5fd96fe112b99b48c"
+    },
+    {
+      "id": "hunter-hunter-hisoka-r2",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-hisoka-r2.jpg",
+      "inputHash": "53e7e4c2a5174644bf67b746be94b8aa93365cb6bfe2920f46139ecb9bde0029",
+      "outputHash": "a7c52774c503656c00da6a0161df9340cb27e0237118565bb615729a98d7002b",
+      "original": "originals/hunter-hunter/hunter-hunter-hisoka-r2.webp",
+      "originalHash": "d9f690c535aaddc434b94aa86b53988a08d80f560e42774072ed901b24d46307"
+    },
+    {
+      "id": "hunter-hunter-hisoka-r3",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-hisoka-r3.jpg",
+      "inputHash": "bec4ec2ef332de60c426c43dbe5c1008d4e030bb844f878a0252ee2ae9b14d97",
+      "outputHash": "69526d1ccade32fbe8eb2584559fef67c1fe2675977f4c619812ab26eabfae29",
+      "original": "originals/hunter-hunter/hunter-hunter-hisoka-r3.png",
+      "originalHash": "415a9df212229a7f6a2f16ad658229b27dd10c93b317b141db43f9b60dbd9506"
+    },
+    {
+      "id": "hunter-hunter-hisoka-r4",
+      "input": "images/source_jpg/hunter-hunter/hunter-hunter-hisoka-r4.jpg",
+      "inputHash": "97a9f9e3ccdaf5fbddfe31c9b9564e9f9ea1667ee5e671e0d04dc6d89f50c45f",
+      "outputHash": "75f3c248abb55c5df77837d8445b616e0a0cab55d4afebb0e7ff7f6140c45fcd",
+      "original": "originals/hunter-hunter/hunter-hunter-hisoka-r4.jpg",
+      "originalHash": "d7ffda12a7c51cf61f70688716e49630ea9a04e1b074bf0de117b17381d0720f"
+    },
+    {
+      "id": "kaguya-yachiyo-r1",
+      "input": "images/card_jpg/kaguya/kaguya-yachiyo-r1.jpg",
+      "inputHash": "0afac6bf44930d38363624e915f8548a8307f9e1e4f4b20fd6c51bdf08f849a3",
+      "outputHash": "0afac6bf44930d38363624e915f8548a8307f9e1e4f4b20fd6c51bdf08f849a3",
+      "original": "originals/kaguya/kaguya-yachiyo-r1.png",
+      "originalHash": "055ba635db8e9d9b37aa21897a9342424e66eba7b7c8c823e181e8deaf3a8035"
+    },
+    {
+      "id": "kaguya-yachiyo-r2",
+      "input": "images/card_jpg/kaguya/kaguya-yachiyo-r2.jpg",
+      "inputHash": "4add83aa21ccfad501eb3135e811d7a25108d567ccf41c3e6ca0bfb377ef18f6",
+      "outputHash": "4add83aa21ccfad501eb3135e811d7a25108d567ccf41c3e6ca0bfb377ef18f6",
+      "original": "originals/kaguya/kaguya-yachiyo-r2.jpg",
+      "originalHash": "c6807fa06391a0b99905563be6c170b83a509f0d735693c3dc3a317b8113efa6"
+    },
+    {
+      "id": "kaguya-yachiyo-r3",
+      "input": "images/card_jpg/kaguya/kaguya-yachiyo-r3.jpg",
+      "inputHash": "ecde75754bbc838fa5f6cb911633cd145f276f21b65e20b7315549c3ea1bc490",
+      "outputHash": "ecde75754bbc838fa5f6cb911633cd145f276f21b65e20b7315549c3ea1bc490",
+      "original": "originals/kaguya/kaguya-yachiyo-r3.jpg",
+      "originalHash": "876e07018bb716f8b752ba1c8597a4cf4404eb8dea6db5e5a2d60158e0e734f1"
+    },
+    {
+      "id": "kaguya-yachiyo-r4",
+      "input": "images/card_jpg/kaguya/kaguya-yachiyo-r4.jpg",
+      "inputHash": "ea89d711a33899475260230cb11d0e3eb231de6d0c3228be0fe274b0d82f9227",
+      "outputHash": "ea89d711a33899475260230cb11d0e3eb231de6d0c3228be0fe274b0d82f9227",
+      "original": "originals/kaguya/kaguya-yachiyo-r4.jpg",
+      "originalHash": "baa1b7e54aa6005e63bf5eb70f5a1fd46215c6ade54a650b1f52fcb531187602"
+    },
+    {
+      "id": "kaguya-kaguya-r1",
+      "input": "images/card_jpg/kaguya/kaguya-kaguya-r1.jpg",
+      "inputHash": "0eb810769bb9c23bca8135941a553a57104cb40eb58765ce855dc584239fd5e4",
+      "outputHash": "0eb810769bb9c23bca8135941a553a57104cb40eb58765ce855dc584239fd5e4",
+      "original": "originals/kaguya/kaguya-kaguya-r1.png",
+      "originalHash": "1aa36417ec5fde96a4d79bac9810e98073685b68b4c73422d0db9e98e9ffc11a"
+    },
+    {
+      "id": "kaguya-kaguya-r2",
+      "input": "images/card_jpg/kaguya/kaguya-kaguya-r2.jpg",
+      "inputHash": "4b8227796cb5d577d3c7726762b64a01ab03d438f48ed2e4355fc792acf20dda",
+      "outputHash": "4b8227796cb5d577d3c7726762b64a01ab03d438f48ed2e4355fc792acf20dda",
+      "original": "originals/kaguya/kaguya-kaguya-r2.jpg",
+      "originalHash": "3609cd747d727ee4f90278c8ae86c0561eb7797dc8569311e41d04d13abb7c86"
+    },
+    {
+      "id": "kaguya-kaguya-r3",
+      "input": "images/card_jpg/kaguya/kaguya-kaguya-r3.jpg",
+      "inputHash": "7e0a7796b610ccda6124e86b9748d48bacdc67047d4d04004b83c67608201c82",
+      "outputHash": "7e0a7796b610ccda6124e86b9748d48bacdc67047d4d04004b83c67608201c82",
+      "original": "originals/kaguya/kaguya-kaguya-r3.jpg",
+      "originalHash": "3b7a3fc4a4331ef4da04f764c9059b529a1c9a3f7f0e81df95f0b9ef93267b2a"
+    },
+    {
+      "id": "kaguya-kaguya-r4",
+      "input": "images/card_jpg/kaguya/kaguya-kaguya-r4.jpg",
+      "inputHash": "d22c20b4d82a46e5f9b62c8789e1775348d69289ff94ad61f1c4aa276332bcce",
+      "outputHash": "d22c20b4d82a46e5f9b62c8789e1775348d69289ff94ad61f1c4aa276332bcce",
+      "original": "originals/kaguya/kaguya-kaguya-r4.jpg",
+      "originalHash": "4e0bb3fb67a994278e7d5a7ce78c0941829562c882f9c27608d479014e3271d1"
+    },
+    {
+      "id": "kaguya-iroha-r1",
+      "input": "images/card_jpg/kaguya/kaguya-iroha-r1.jpg",
+      "inputHash": "107d61876b8742e7c830c0064d7d04068d5c43625d02fe0d29c325b48d1b2087",
+      "outputHash": "107d61876b8742e7c830c0064d7d04068d5c43625d02fe0d29c325b48d1b2087",
+      "original": "originals/kaguya/kaguya-iroha-r1.png",
+      "originalHash": "7a59b0b41d5a99e1314343785d10ae3893c48a8ec2f21f768593b12e1a417597"
+    },
+    {
+      "id": "kaguya-iroha-r2",
+      "input": "images/card_jpg/kaguya/kaguya-iroha-r2.jpg",
+      "inputHash": "008ef85bf1bf4285081d86d468a57133bbc9be922d65504b514f9906d254fe67",
+      "outputHash": "008ef85bf1bf4285081d86d468a57133bbc9be922d65504b514f9906d254fe67",
+      "original": "originals/kaguya/kaguya-iroha-r2.jpg",
+      "originalHash": "dd604942b9462e27df7cda2fac8dd917d4f2765560267a82fb579c0b8f8285fa"
+    },
+    {
+      "id": "kaguya-iroha-r3",
+      "input": "images/card_jpg/kaguya/kaguya-iroha-r3.jpg",
+      "inputHash": "f3c002ab00fa430e651c0a3ce5dc87d32cab9a176756fb3fbc17bf5b456848cc",
+      "outputHash": "f3c002ab00fa430e651c0a3ce5dc87d32cab9a176756fb3fbc17bf5b456848cc",
+      "original": "originals/kaguya/kaguya-iroha-r3.jpg",
+      "originalHash": "a9e8c4331e8dc6f3855df464303ef96a5a03b17f7d774db3364415bfbfade6d3"
+    },
+    {
+      "id": "kaguya-iroha-r4",
+      "input": "images/card_jpg/kaguya/kaguya-iroha-r4.jpg",
+      "inputHash": "05bab1d6fe89549695383d243cf52e51e6a78196317e973814387b3f216e6ce8",
+      "outputHash": "05bab1d6fe89549695383d243cf52e51e6a78196317e973814387b3f216e6ce8",
+      "original": "originals/kaguya/kaguya-iroha-r4.jpg",
+      "originalHash": "bfdd162ba6e8ca2ce83dd14c362a76cd49b06506cfcf8476b67c39732aff4a53"
+    },
+    {
+      "id": "kaguya-mami-r1",
+      "input": "images/card_jpg/kaguya/kaguya-mami-r1.jpg",
+      "inputHash": "2de27b2846f7b92c4b055402ee61f4b6706272d64788ead1b5570edc2a9b77ec",
+      "outputHash": "2de27b2846f7b92c4b055402ee61f4b6706272d64788ead1b5570edc2a9b77ec",
+      "original": "originals/kaguya/kaguya-mami-r1.png",
+      "originalHash": "2a94c76c75c11759c171fc454bcc6d76870467edb494b7c32c99e5752e695182"
+    },
+    {
+      "id": "kaguya-mami-r2",
+      "input": "images/card_jpg/kaguya/kaguya-mami-r2.jpg",
+      "inputHash": "ca8d6ce7cf925d145ac846ac2bffc764480b0a57929c3fbfc66102e896478f3c",
+      "outputHash": "ca8d6ce7cf925d145ac846ac2bffc764480b0a57929c3fbfc66102e896478f3c",
+      "original": "originals/kaguya/kaguya-mami-r2.jpg",
+      "originalHash": "1aac1963621a9c7532c9754cff45b429fdac5f25902a1b868ff0e6c73b797471"
+    },
+    {
+      "id": "kaguya-mami-r3",
+      "input": "images/card_jpg/kaguya/kaguya-mami-r3.jpg",
+      "inputHash": "8619cf1c79fbabecc5411e6e40d559ccdfeea67a18abe7840d15c123a4e0fafd",
+      "outputHash": "8619cf1c79fbabecc5411e6e40d559ccdfeea67a18abe7840d15c123a4e0fafd",
+      "original": "originals/kaguya/kaguya-mami-r3.png",
+      "originalHash": "acb1f53fcae3c7567ccb406b08929ce3a53a20047ae8907edb49382aed7d7736"
+    },
+    {
+      "id": "kaguya-mami-r4",
+      "input": "images/card_jpg/kaguya/kaguya-mami-r4.jpg",
+      "inputHash": "799b4739349549320d14a33f68943c02ce0844e444c3e2fae4f8b691628c5ebe",
+      "outputHash": "799b4739349549320d14a33f68943c02ce0844e444c3e2fae4f8b691628c5ebe",
+      "original": "originals/kaguya/kaguya-mami-r4.jpg",
+      "originalHash": "81110cf6514bd17e5426c47440cbdc43fd0404fd5a8f2391c686d728a6c20a1b"
+    },
+    {
+      "id": "kaguya-roka-r1",
+      "input": "images/card_jpg/kaguya/kaguya-roka-r1.jpg",
+      "inputHash": "5f5ec84d63b14a52ddc820dfc5dd568ed0af66d7ec01d6ab27adcdefcd0a4c28",
+      "outputHash": "5f5ec84d63b14a52ddc820dfc5dd568ed0af66d7ec01d6ab27adcdefcd0a4c28",
+      "original": "originals/kaguya/kaguya-roka-r1.png",
+      "originalHash": "83e521f30e05fb79389ac6e95d2a4718f5cfb3c4c4b33ec4a71ada06a6c5b9c4"
+    },
+    {
+      "id": "kaguya-roka-r2",
+      "input": "images/card_jpg/kaguya/kaguya-roka-r2.jpg",
+      "inputHash": "b5cfd772d6e466c9f5f2b86fc4b1fc366f34a9e02ca08d7c3c949836c2e1245d",
+      "outputHash": "b5cfd772d6e466c9f5f2b86fc4b1fc366f34a9e02ca08d7c3c949836c2e1245d",
+      "original": "originals/kaguya/kaguya-roka-r2.jpg",
+      "originalHash": "1bf040fe0525e82b32e7f1ed553448d6583255322b002ca043ded97d8f47982b"
+    },
+    {
+      "id": "kaguya-roka-r3",
+      "input": "images/card_jpg/kaguya/kaguya-roka-r3.jpg",
+      "inputHash": "b834d36c29652ce06ad51fdaf0cdcf943f71d8ca03d12f3a077e6e4e689cc3c8",
+      "outputHash": "b834d36c29652ce06ad51fdaf0cdcf943f71d8ca03d12f3a077e6e4e689cc3c8",
+      "original": "originals/kaguya/kaguya-roka-r3.png",
+      "originalHash": "c2656632d230d4964d973e656d9ce9fd5fe1e2d352611b4beee3fcbff6f85483"
+    },
+    {
+      "id": "kaguya-roka-r4",
+      "input": "images/card_jpg/kaguya/kaguya-roka-r4.jpg",
+      "inputHash": "81d2807d872b798dbd8b0784c3c3044a9ec9c9ebec0337da13e8a298ccacef69",
+      "outputHash": "81d2807d872b798dbd8b0784c3c3044a9ec9c9ebec0337da13e8a298ccacef69",
+      "original": "originals/kaguya/kaguya-roka-r4.jpg",
+      "originalHash": "e8ef2180f67d948a8a996187e16dbbe7c75d324bce7563d8877e80b1fe7ab4aa"
+    },
+    {
+      "id": "gintama-kagura-r1",
+      "input": "images/card_jpg/gintama/gintama-kagura-r1.jpg",
+      "inputHash": "50001bba8a3a0aed26aadeb48498f090f01fc05db2b574eb374014dac1ce21b0",
+      "outputHash": "50001bba8a3a0aed26aadeb48498f090f01fc05db2b574eb374014dac1ce21b0",
+      "original": "originals/gintama/gintama-kagura-r1.jpg",
+      "originalHash": "9a17f67bb5df0b8f3a0f535c5b69de1ecc6c9794e63630a6c06e53003cfef6f6"
+    },
+    {
+      "id": "gintama-kagura-r2",
+      "input": "images/card_jpg/gintama/gintama-kagura-r2.jpg",
+      "inputHash": "c2f23ff5b02ff7c949df3876cba336b2c2fe61dc2544daa657d24eb8300121a8",
+      "outputHash": "c2f23ff5b02ff7c949df3876cba336b2c2fe61dc2544daa657d24eb8300121a8",
+      "original": "originals/gintama/gintama-kagura-r2.jpg",
+      "originalHash": "23ee36c1db8f491e9bbf4aea342cad4032f5fd94f85a96d963e950611cd2a27f"
+    },
+    {
+      "id": "gintama-kagura-r3",
+      "input": "images/card_jpg/gintama/gintama-kagura-r3.jpg",
+      "inputHash": "75d41f5f8845a6ba0d32f03e07d6e0cb16ad0e7cf846bdc212f028ed6fd6a3b8",
+      "outputHash": "75d41f5f8845a6ba0d32f03e07d6e0cb16ad0e7cf846bdc212f028ed6fd6a3b8",
+      "original": "originals/gintama/gintama-kagura-r3.jpg",
+      "originalHash": "a06b46e4e416fe6aedd6636baf1cb6d8539d178b3623271b8722d4fca21a491c"
+    },
+    {
+      "id": "gintama-kagura-r4",
+      "input": "images/card_jpg/gintama/gintama-kagura-r4.jpg",
+      "inputHash": "0d7df90ab1feda616f5fa562d838815ed62f458d0150750e32fa4e1ab3a41762",
+      "outputHash": "0d7df90ab1feda616f5fa562d838815ed62f458d0150750e32fa4e1ab3a41762",
+      "original": "originals/gintama/gintama-kagura-r4.jpg",
+      "originalHash": "a54e49c9bc4c61744874cbfa898b630b58e4cf46635d6e4083e3cb4d2a0e72b7"
+    },
+    {
+      "id": "gintama-kamui-r1",
+      "input": "images/card_jpg/gintama/gintama-kamui-r1.jpg",
+      "inputHash": "d59dd118905f927813c434e8c5ec389c5584835765c3778e86ee7c381dc5e366",
+      "outputHash": "d59dd118905f927813c434e8c5ec389c5584835765c3778e86ee7c381dc5e366",
+      "original": "originals/gintama/gintama-kamui-r1.jpg",
+      "originalHash": "ae44a30cf68a024b0c538956886722de7c6025fd2447f7dcd2d6ea49693a306a"
+    },
+    {
+      "id": "gintama-kamui-r2",
+      "input": "images/card_jpg/gintama/gintama-kamui-r2.jpg",
+      "inputHash": "14cae120d9036d06818e3be898a1c3c5c613e37fb0a59bcedad3411e66473be3",
+      "outputHash": "14cae120d9036d06818e3be898a1c3c5c613e37fb0a59bcedad3411e66473be3",
+      "original": "originals/gintama/gintama-kamui-r2.jpg",
+      "originalHash": "4275572ad1145c227840716ce7d33ffc6cbfcc44898aa0e23ff920b1e4a0293d"
+    },
+    {
+      "id": "gintama-kamui-r3",
+      "input": "images/card_jpg/gintama/gintama-kamui-r3.jpg",
+      "inputHash": "c0c42adc1cc1fc60f142f9c63d2670b1570cbf107349104137376204b56f304e",
+      "outputHash": "c0c42adc1cc1fc60f142f9c63d2670b1570cbf107349104137376204b56f304e",
+      "original": "originals/gintama/gintama-kamui-r3.jpg",
+      "originalHash": "d9c6f86a69a1fc8a5ec38bdc4bdff0845fdc3a9e11d57e7d79d2304b80c97143"
+    },
+    {
+      "id": "gintama-kamui-r4",
+      "input": "images/card_jpg/gintama/gintama-kamui-r4.jpg",
+      "inputHash": "640f05184291ea86c3b6a47f8824ba79dac9daf92c375493e487826a83ed3edf",
+      "outputHash": "640f05184291ea86c3b6a47f8824ba79dac9daf92c375493e487826a83ed3edf",
+      "original": "originals/gintama/gintama-kamui-r4.jpg",
+      "originalHash": "3e9f6284607dbf135c602a29ff2fab1b3c829afdf21f34f7d0b7069b0379e32f"
+    },
+    {
+      "id": "gintama-gintoki-r1",
+      "input": "images/card_jpg/gintama/gintama-gintoki-r1.jpg",
+      "inputHash": "ab61e2f11a695845b210b08b032a908754c1d85b813306e16e847862aa209eda",
+      "outputHash": "ab61e2f11a695845b210b08b032a908754c1d85b813306e16e847862aa209eda",
+      "original": "originals/gintama/gintama-gintoki-r1.jpg",
+      "originalHash": "7dfb8a11a0585089ac12829d8f2c6fd3f60d791b10e4590eddc34f3bef654991"
+    },
+    {
+      "id": "gintama-gintoki-r2",
+      "input": "images/card_jpg/gintama/gintama-gintoki-r2.jpg",
+      "inputHash": "8b60e198b914190c3fc4caabc9e518fa5ca533ab1626d9ffb1adb89a904e9871",
+      "outputHash": "8b60e198b914190c3fc4caabc9e518fa5ca533ab1626d9ffb1adb89a904e9871",
+      "original": "originals/gintama/gintama-gintoki-r2.jpg",
+      "originalHash": "0f2cdfd9e295ec0ba0d6e21242cf8355b4dd4f71b8e223d0db7941224a9e6fda"
+    },
+    {
+      "id": "gintama-gintoki-r3",
+      "input": "images/card_jpg/gintama/gintama-gintoki-r3.jpg",
+      "inputHash": "f4edc694371bbea44dbb499dd379f5eee53e5c7a63e719f5b4a6c44aa701ee49",
+      "outputHash": "f4edc694371bbea44dbb499dd379f5eee53e5c7a63e719f5b4a6c44aa701ee49",
+      "original": "originals/gintama/gintama-gintoki-r3.jpg",
+      "originalHash": "d4c09e8dd1849a89115eb14e61f0aa7ad2af1d77400fc7fd6d42232f9f7f4fc0"
+    },
+    {
+      "id": "gintama-gintoki-r4",
+      "input": "images/card_jpg/gintama/gintama-gintoki-r4.jpg",
+      "inputHash": "37b6b95014c74e71200f884afa77d8401231f5575a2e34d4e45b3df6e4d1ad4b",
+      "outputHash": "37b6b95014c74e71200f884afa77d8401231f5575a2e34d4e45b3df6e4d1ad4b",
+      "original": "originals/gintama/gintama-gintoki-r4.jpg",
+      "originalHash": "fe06d2009e03ae59f621026bb4fc74354f888dcaadc528f8c801bdd995d35aeb"
+    },
+    {
+      "id": "gintama-sougo-r1",
+      "input": "images/card_jpg/gintama/gintama-sougo-r1.jpg",
+      "inputHash": "dbcd4f2ca7e989820183cc954d7cd48dfd245edd9b2e54636691a258ca53293e",
+      "outputHash": "dbcd4f2ca7e989820183cc954d7cd48dfd245edd9b2e54636691a258ca53293e",
+      "original": "originals/gintama/gintama-sougo-r1.jpg",
+      "originalHash": "6b43913b8542469a4c2bafe1cc233175146f3ed0a8a76775e7e96d5f71728819"
+    },
+    {
+      "id": "gintama-sougo-r2",
+      "input": "images/card_jpg/gintama/gintama-sougo-r2.jpg",
+      "inputHash": "53091e896670df19d16230dce9c6cde51e4ad8b605ddf777f6b36c9449d65305",
+      "outputHash": "53091e896670df19d16230dce9c6cde51e4ad8b605ddf777f6b36c9449d65305",
+      "original": "originals/gintama/gintama-sougo-r2.jpg",
+      "originalHash": "8af496680100f3c9c6aecfc733bd5ae7710dcce8defeda90efb21355c55e3b00"
+    },
+    {
+      "id": "gintama-sougo-r3",
+      "input": "images/card_jpg/gintama/gintama-sougo-r3.jpg",
+      "inputHash": "d2524d48823a8cc70f03ea487daf0fe0c43d8f4aaaa6d182134d778f3b0a79aa",
+      "outputHash": "d2524d48823a8cc70f03ea487daf0fe0c43d8f4aaaa6d182134d778f3b0a79aa",
+      "original": "originals/gintama/gintama-sougo-r3.jpg",
+      "originalHash": "0d611f6f816cdf7c185ca451fbcf2f2e53918455f72103eb616cd009c3bcd9ac"
+    },
+    {
+      "id": "gintama-sougo-r4",
+      "input": "images/card_jpg/gintama/gintama-sougo-r4.jpg",
+      "inputHash": "e52e8a0576d91ab02268e2f33dd9e73f0dcb5daacf1de72588d3e65b5a392d31",
+      "outputHash": "e52e8a0576d91ab02268e2f33dd9e73f0dcb5daacf1de72588d3e65b5a392d31",
+      "original": "originals/gintama/gintama-sougo-r4.jpg",
+      "originalHash": "a7e22000835176e80b42a932438c95f11d0f975c5f916ba4015fc1b280d944f8"
+    },
+    {
+      "id": "gintama-hijikata-r1",
+      "input": "images/card_jpg/gintama/gintama-hijikata-r1.jpg",
+      "inputHash": "6c06c0cd603ac3160513201ecd0e9d9f99c55f819c759adefc5ca9fdbae784d5",
+      "outputHash": "6c06c0cd603ac3160513201ecd0e9d9f99c55f819c759adefc5ca9fdbae784d5",
+      "original": "originals/gintama/gintama-hijikata-r1.jpg",
+      "originalHash": "790036c4107e56708807f7b1c43e26773321104cd9f2583f68ec2685486b72d8"
+    },
+    {
+      "id": "gintama-hijikata-r2",
+      "input": "images/card_jpg/gintama/gintama-hijikata-r2.jpg",
+      "inputHash": "c207ee0ec67de5fcfe35598d17bdfcd86ae52842fc96146fe80ffdd6edbcc856",
+      "outputHash": "c207ee0ec67de5fcfe35598d17bdfcd86ae52842fc96146fe80ffdd6edbcc856",
+      "original": "originals/gintama/gintama-hijikata-r2.jpg",
+      "originalHash": "f0da08dcc62df8b3d6ae3be13448e64c3357c73e487b4ef15040bade1ca408d3"
+    },
+    {
+      "id": "gintama-hijikata-r3",
+      "input": "images/card_jpg/gintama/gintama-hijikata-r3.jpg",
+      "inputHash": "b4196da7c68532fb37d09e363907099bb96aa2bdf4354af60112fb6ec5b0187e",
+      "outputHash": "b4196da7c68532fb37d09e363907099bb96aa2bdf4354af60112fb6ec5b0187e",
+      "original": "originals/gintama/gintama-hijikata-r3.jpg",
+      "originalHash": "8e3e542ccf5e30cc46564d6590ca9c705ee542ebee5878c11118e3b2e0016fb3"
+    },
+    {
+      "id": "gintama-hijikata-r4",
+      "input": "images/card_jpg/gintama/gintama-hijikata-r4.jpg",
+      "inputHash": "ec2bdeabcaa76bd78998d43e6f5e202e7a0f83edca5d4816b9950d1ea965331d",
+      "outputHash": "ec2bdeabcaa76bd78998d43e6f5e202e7a0f83edca5d4816b9950d1ea965331d",
+      "original": "originals/gintama/gintama-hijikata-r4.jpg",
+      "originalHash": "51eea0bf3f4ef5154ace5b0d1ba54a50a9e64a119f67d156ca7044cad63b5b03"
+    },
+    {
+      "id": "free-ikuya-r1",
+      "input": "images/card_jpg/free/free-ikuya-r1.jpg",
+      "inputHash": "5e9a1728dd15aa2b1fdbb1c182b47b85ac83e4c2cd0490ef6ff885507f5c1ecd",
+      "outputHash": "5e9a1728dd15aa2b1fdbb1c182b47b85ac83e4c2cd0490ef6ff885507f5c1ecd",
+      "original": "originals/free/free-ikuya-r1.png",
+      "originalHash": "cf7d1776e328cf1f98121dbfd54c58df81d20bf36d8fe9d5d78d9bfe197e54d6"
+    },
+    {
+      "id": "free-ikuya-r2",
+      "input": "images/card_jpg/free/free-ikuya-r2.jpg",
+      "inputHash": "6a89906a283fbc93d34b9e4d67fc77e2f876c971c341b5283f393937dc63929d",
+      "outputHash": "6a89906a283fbc93d34b9e4d67fc77e2f876c971c341b5283f393937dc63929d",
+      "original": "originals/free/free-ikuya-r2.jpg",
+      "originalHash": "78914eeb74e6dfc6d3802e89f0be007276147d5b0fb01d50a56564ec6b156d31"
+    },
+    {
+      "id": "free-ikuya-r3",
+      "input": "images/card_jpg/free/free-ikuya-r3.jpg",
+      "inputHash": "69cf48fbdad05f372363192f752a48b9d09cf8bc27f7fb66e95bcd3d0c7ddad2",
+      "outputHash": "69cf48fbdad05f372363192f752a48b9d09cf8bc27f7fb66e95bcd3d0c7ddad2",
+      "original": "originals/free/free-ikuya-r3.jpg",
+      "originalHash": "21392ff50972cffe99029f934326adcf330f6f5b5634cf53861f902b906d56cc"
+    },
+    {
+      "id": "free-ikuya-r4",
+      "input": "images/card_jpg/free/free-ikuya-r4.jpg",
+      "inputHash": "e311725d0b2769d8f9b46727f6cd2a57dcea5230c8519560459c280c1222c0c9",
+      "outputHash": "e311725d0b2769d8f9b46727f6cd2a57dcea5230c8519560459c280c1222c0c9",
+      "original": "originals/free/free-ikuya-r4.jpg",
+      "originalHash": "9ee4f4c815c8bed3adc2db33f0d23ce2afc21fdde25a1b02b857ab5cf70a5b69"
+    },
+    {
+      "id": "free-kisumi-r1",
+      "input": "images/card_jpg/free/free-kisumi-r1.jpg",
+      "inputHash": "ff576e87d5c69e1b5ef500e701dffb907abbf9745e13a682bc5461d95411875a",
+      "outputHash": "ff576e87d5c69e1b5ef500e701dffb907abbf9745e13a682bc5461d95411875a",
+      "original": "originals/free/free-kisumi-r1.jpg",
+      "originalHash": "1bf88b7aae73fb6b026a7d929224ca36ee9f8d67a62a43422e7ff21d20375783"
+    },
+    {
+      "id": "free-kisumi-r2",
+      "input": "images/card_jpg/free/free-kisumi-r2.jpg",
+      "inputHash": "82f10415f4dbe89525a3bcb34589be29f16f71e18d54798e59a16a3400122bdc",
+      "outputHash": "82f10415f4dbe89525a3bcb34589be29f16f71e18d54798e59a16a3400122bdc",
+      "original": "originals/free/free-kisumi-r2.jpg",
+      "originalHash": "91462654be21ef11389ffc9b59aed5c7b502763b35f11a3964bc5c2b6ea6c4dd"
+    },
+    {
+      "id": "free-kisumi-r3",
+      "input": "images/card_jpg/free/free-kisumi-r3.jpg",
+      "inputHash": "61850a05bdc11cf64a9d79881a24314636ec5a0a9432dc96702eeb1d0f9fa793",
+      "outputHash": "61850a05bdc11cf64a9d79881a24314636ec5a0a9432dc96702eeb1d0f9fa793",
+      "original": "originals/free/free-kisumi-r3.jpg",
+      "originalHash": "cd616165dcfac79e256aa970e83bb8fbba32e791e67fdf7eae6158b78809e6b5"
+    },
+    {
+      "id": "free-kisumi-r4",
+      "input": "images/card_jpg/free/free-kisumi-r4.jpg",
+      "inputHash": "8b01a609963d6f85e3919c0b7e165f41ef8cd9a6a2f78a351dccaf91a9c48193",
+      "outputHash": "8b01a609963d6f85e3919c0b7e165f41ef8cd9a6a2f78a351dccaf91a9c48193",
+      "original": "originals/free/free-kisumi-r4.jpg",
+      "originalHash": "24f3536c33fed882719bbaba3d3ec96d827345558075b3ef716cc602acca8c7e"
+    },
+    {
+      "id": "free-nagisa-r1",
+      "input": "images/card_jpg/free/free-nagisa-r1.jpg",
+      "inputHash": "f0e11c57e7ed9cb231b63af87bb5caa50521ab3892d2da18411fd9acd9a143f5",
+      "outputHash": "f0e11c57e7ed9cb231b63af87bb5caa50521ab3892d2da18411fd9acd9a143f5",
+      "original": "originals/free/free-nagisa-r1.jpg",
+      "originalHash": "3d69381ce80a72d39cc1c45d7e016dfc0e283ff01cfd039fd3b83277a9d42dbd"
+    },
+    {
+      "id": "free-nagisa-r2",
+      "input": "images/card_jpg/free/free-nagisa-r2.jpg",
+      "inputHash": "05b7c71c8232b44b2aa8aa7ee440d5ed7ddbd450224e789f8c6c16b62b372aa8",
+      "outputHash": "05b7c71c8232b44b2aa8aa7ee440d5ed7ddbd450224e789f8c6c16b62b372aa8",
+      "original": "originals/free/free-nagisa-r2.png",
+      "originalHash": "0bf86a2a2afbb4244ecf03329eaecf30e786b6a3f3826f5a687b8d78499f84aa"
+    },
+    {
+      "id": "free-nagisa-r3",
+      "input": "images/card_jpg/free/free-nagisa-r3.jpg",
+      "inputHash": "9d1150b60df6330c7929961b3d2b69cc4c1c87052192166cbbf6a86c5943fede",
+      "outputHash": "9d1150b60df6330c7929961b3d2b69cc4c1c87052192166cbbf6a86c5943fede",
+      "original": "originals/free/free-nagisa-r3.jpg",
+      "originalHash": "f61964383e47e57aa803659458553d0c1ce647cfe80325147267a64f607a6e59"
+    },
+    {
+      "id": "free-nagisa-r4",
+      "input": "images/card_jpg/free/free-nagisa-r4.jpg",
+      "inputHash": "7b578711a4d31c28ee6c8763f7306d76a491e223aeff8d5f71b1510d113c1924",
+      "outputHash": "7b578711a4d31c28ee6c8763f7306d76a491e223aeff8d5f71b1510d113c1924",
+      "original": "originals/free/free-nagisa-r4.jpg",
+      "originalHash": "56f7da2a884d176543b6a3b09e91bfcf088b0793145a5bc1451ef6183799f3dc"
+    },
+    {
+      "id": "free-rin-r1",
+      "input": "images/card_jpg/free/free-rin-r1.jpg",
+      "inputHash": "2a0f219bc1e2a111e5c6e603cc4765f4ea50574b7d642af5253d409a13d9cdbc",
+      "outputHash": "2a0f219bc1e2a111e5c6e603cc4765f4ea50574b7d642af5253d409a13d9cdbc",
+      "original": "originals/free/free-rin-r1.png",
+      "originalHash": "8e5c4b6831d4e1e901d89ec4b11aa723ce139a4c3263f8bc3732dac12134af6f"
+    },
+    {
+      "id": "free-rin-r2",
+      "input": "images/card_jpg/free/free-rin-r2.jpg",
+      "inputHash": "709d75380fe7037b0c2012905c2f10066a78d97b3a825b3d69082c653bd22fda",
+      "outputHash": "709d75380fe7037b0c2012905c2f10066a78d97b3a825b3d69082c653bd22fda",
+      "original": "originals/free/free-rin-r2.jpg",
+      "originalHash": "e440cfcd05d661466e038a067bd76e0da1d3486cd3afc64a0a012f67af722b07"
+    },
+    {
+      "id": "free-rin-r3",
+      "input": "images/card_jpg/free/free-rin-r3.jpg",
+      "inputHash": "77cc676d2619924f39e7928f71dd3db465a3843a85933ef35e5f35386e6870b1",
+      "outputHash": "77cc676d2619924f39e7928f71dd3db465a3843a85933ef35e5f35386e6870b1",
+      "original": "originals/free/free-rin-r3.png",
+      "originalHash": "8c364d72ed0edddedfcd3565cb0cda8b2a716bc2d813dc95cf82d4a7186c1226"
+    },
+    {
+      "id": "free-rin-r4",
+      "input": "images/card_jpg/free/free-rin-r4.jpg",
+      "inputHash": "2d0810670a7c2711f7ae2648e324eaad09ae552205e54bef3035de26a9687f5a",
+      "outputHash": "2d0810670a7c2711f7ae2648e324eaad09ae552205e54bef3035de26a9687f5a",
+      "original": "originals/free/free-rin-r4.jpg",
+      "originalHash": "0b305299343894e7bf38448a35081c0f29eb12b00bec91ad676370e52838dbd0"
+    },
+    {
+      "id": "free-haruka-r1",
+      "input": "images/card_jpg/free/free-haruka-r1.jpg",
+      "inputHash": "db223435affa9c051e197d921e1c5860cf607c9f6abe27bae6c4b110e2994ad9",
+      "outputHash": "db223435affa9c051e197d921e1c5860cf607c9f6abe27bae6c4b110e2994ad9",
+      "original": "originals/free/free-haruka-r1.jpg",
+      "originalHash": "7a3eb3640be0a9f5c38e8f4dbcb11e7c8d7926a400d932a3ab432de26af92e2c"
+    },
+    {
+      "id": "free-haruka-r2",
+      "input": "images/card_jpg/free/free-haruka-r2.jpg",
+      "inputHash": "2fc83e96ce31d600c69fc7f637fa1ba9d2c50faa9998ef8a67d3a477521978f9",
+      "outputHash": "2fc83e96ce31d600c69fc7f637fa1ba9d2c50faa9998ef8a67d3a477521978f9",
+      "original": "originals/free/free-haruka-r2.jpg",
+      "originalHash": "ebf72880ce1b2ca6a5b9c441a6ebd0357d9200b2a369fa53e86cf62731e80cfb"
+    },
+    {
+      "id": "free-haruka-r3",
+      "input": "images/card_jpg/free/free-haruka-r3.jpg",
+      "inputHash": "24aaa333a0445aaedfb75ef961aeb32b6e6ecd22060a3d4512b9c84aabb3da0e",
+      "outputHash": "24aaa333a0445aaedfb75ef961aeb32b6e6ecd22060a3d4512b9c84aabb3da0e",
+      "original": "originals/free/free-haruka-r3.png",
+      "originalHash": "cd70992a1649033b4a3e91b0cbbca4a5f4309fd66beea669eafac245786e2707"
+    },
+    {
+      "id": "free-haruka-r4",
+      "input": "images/card_jpg/free/free-haruka-r4.jpg",
+      "inputHash": "84ccd3b4169215d32587b7cc909de1d5a1f31bca9e388a800acc80f05ae37b4b",
+      "outputHash": "84ccd3b4169215d32587b7cc909de1d5a1f31bca9e388a800acc80f05ae37b4b",
+      "original": "originals/free/free-haruka-r4.jpg",
+      "originalHash": "00172e3b0f2a36548640d5be40dad24b895fc767b0f9a5e741a3545c5499e235"
+    },
+    {
+      "id": "library-of-ruina-roland-r1",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-roland-r1.jpg",
+      "inputHash": "c76da47ce6fba407632690f1a27660617fc88b54797fedf5ecebc72a7bf2a802",
+      "outputHash": "c76da47ce6fba407632690f1a27660617fc88b54797fedf5ecebc72a7bf2a802",
+      "original": "originals/library-of-ruina/library-of-ruina-roland-r1.jpg",
+      "originalHash": "760a4aa019fb97daafefd11683c6f58d55ab63d48b0c3812733214be94cdf7f0"
+    },
+    {
+      "id": "library-of-ruina-roland-r2",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-roland-r2.jpg",
+      "inputHash": "d66c376401ad6b986b5f99b5142a188f195d5197fa60a978b1bd067faec5de33",
+      "outputHash": "d66c376401ad6b986b5f99b5142a188f195d5197fa60a978b1bd067faec5de33",
+      "original": "originals/library-of-ruina/library-of-ruina-roland-r2.jpg",
+      "originalHash": "f48f2a62a23880fd054db6fadb8ea9d4daf1bf4cc2ac0117bbb007eb468c36ec"
+    },
+    {
+      "id": "library-of-ruina-roland-r3",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-roland-r3.jpg",
+      "inputHash": "9ef6e199e3abcbe1202e03255354ae97f01d20e7bcf3833b4ba365c099eb0a97",
+      "outputHash": "9ef6e199e3abcbe1202e03255354ae97f01d20e7bcf3833b4ba365c099eb0a97",
+      "original": "originals/library-of-ruina/library-of-ruina-roland-r3.jpg",
+      "originalHash": "79c92847b298099ba569d9171562bd947cbe16a9aaefed6911ff6df396c65a3e"
+    },
+    {
+      "id": "library-of-ruina-roland-r4",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-roland-r4.jpg",
+      "inputHash": "56b52f7832104cd57a6da78ba07aad8cb1fe41ee2712ec5f04a3b2cd34d25e0c",
+      "outputHash": "56b52f7832104cd57a6da78ba07aad8cb1fe41ee2712ec5f04a3b2cd34d25e0c",
+      "original": "originals/library-of-ruina/library-of-ruina-roland-r4.jpg",
+      "originalHash": "327b7f3f55a7885fcbda6f903b3858ca79db003864ba87606d0199f0891c5013"
+    },
+    {
+      "id": "library-of-ruina-angela-r1",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-angela-r1.jpg",
+      "inputHash": "af44cf80f036ca8006febf3ef21d802d4dce048b0230e4620c1e9497785e99a9",
+      "outputHash": "af44cf80f036ca8006febf3ef21d802d4dce048b0230e4620c1e9497785e99a9",
+      "original": "originals/library-of-ruina/library-of-ruina-angela-r1.jpg",
+      "originalHash": "afcc23dfc5a5c85dae7452ea729debb76c31281ab9844ec43026bd6939da6490"
+    },
+    {
+      "id": "library-of-ruina-angela-r2",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-angela-r2.jpg",
+      "inputHash": "57195fa09e81d1a6fee1bebfc9275ad79b680bcd73ffc2ef11dd93dbcf9ca491",
+      "outputHash": "57195fa09e81d1a6fee1bebfc9275ad79b680bcd73ffc2ef11dd93dbcf9ca491",
+      "original": "originals/library-of-ruina/library-of-ruina-angela-r2.jpg",
+      "originalHash": "1c74dc5fb76bd5ddb107f7ea40acded416d6436aa27b9f35761b381af3c479b8"
+    },
+    {
+      "id": "library-of-ruina-angela-r3",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-angela-r3.jpg",
+      "inputHash": "0f7260cc9a201e4652faa80fc01924ef99a34320f8018b016d19e448d01ad4f3",
+      "outputHash": "0f7260cc9a201e4652faa80fc01924ef99a34320f8018b016d19e448d01ad4f3",
+      "original": "originals/library-of-ruina/library-of-ruina-angela-r3.jpg",
+      "originalHash": "60d90f7d7f34726d5d65a85134b6fda082d17bcd71e1c2b67297671c78573c5b"
+    },
+    {
+      "id": "library-of-ruina-angela-r4",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-angela-r4.jpg",
+      "inputHash": "3a82bf8e6c211806d082c65044c11b007e1e3d87706f15f4ad85ad1bb6ccf577",
+      "outputHash": "3a82bf8e6c211806d082c65044c11b007e1e3d87706f15f4ad85ad1bb6ccf577",
+      "original": "originals/library-of-ruina/library-of-ruina-angela-r4.jpg",
+      "originalHash": "43dd774e3ad7a13e44af6b58f96a7ad2b7c286c1cf2be3f99bc6bcfa71ff8a99"
+    },
+    {
+      "id": "library-of-ruina-binah-r1",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-binah-r1.jpg",
+      "inputHash": "318f39ba0f479a4892963a22038c50d982ced9209e8f2e7d50d7793a69f5b745",
+      "outputHash": "318f39ba0f479a4892963a22038c50d982ced9209e8f2e7d50d7793a69f5b745",
+      "original": "originals/library-of-ruina/library-of-ruina-binah-r1.jpg",
+      "originalHash": "8be73b04e0d7760b84f58e96fda614d5c1bb32f9471224e4b9dda21243d1aa61"
+    },
+    {
+      "id": "library-of-ruina-binah-r2",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-binah-r2.jpg",
+      "inputHash": "b856d1884a85dd9f626cb05d807ca4c75e72981d0df21cb759178ecd43e5b40e",
+      "outputHash": "b856d1884a85dd9f626cb05d807ca4c75e72981d0df21cb759178ecd43e5b40e",
+      "original": "originals/library-of-ruina/library-of-ruina-binah-r2.jpg",
+      "originalHash": "77f80884ab4bbd8b021e1d45562804da7b038e7954b7f544e03c7da8b61aa0d6"
+    },
+    {
+      "id": "library-of-ruina-binah-r3",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-binah-r3.jpg",
+      "inputHash": "c5cdf8662a57338d51bae03e2235a6addbbadc61732afedabd779e69d27d37b4",
+      "outputHash": "c5cdf8662a57338d51bae03e2235a6addbbadc61732afedabd779e69d27d37b4",
+      "original": "originals/library-of-ruina/library-of-ruina-binah-r3.png",
+      "originalHash": "74206684c479997f28a2defa7cc76221e7af2ba8f1a57d431bf9e582f8c781b6"
+    },
+    {
+      "id": "library-of-ruina-binah-r4",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-binah-r4.jpg",
+      "inputHash": "f1f55d5ba00a7a2425991c0260751458bde01fb6a9e8e35efae713f7ef22c8e5",
+      "outputHash": "f1f55d5ba00a7a2425991c0260751458bde01fb6a9e8e35efae713f7ef22c8e5",
+      "original": "originals/library-of-ruina/library-of-ruina-binah-r4.jpg",
+      "originalHash": "39dc043431a2a550b457ab550f2e9e4720eeceb034f9ea2d0b7bd46f3cfc1176"
+    },
+    {
+      "id": "library-of-ruina-gebura-r1",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-gebura-r1.jpg",
+      "inputHash": "f894a7837cf2431de7506d8274422ac1a9151feebbc96370f110076940af7644",
+      "outputHash": "f894a7837cf2431de7506d8274422ac1a9151feebbc96370f110076940af7644",
+      "original": "originals/library-of-ruina/library-of-ruina-gebura-r1.jpg",
+      "originalHash": "27526516da179c717b0a6b2eac370dbb5a6d1bbaaf81ce26c4a304edc8f45a8d"
+    },
+    {
+      "id": "library-of-ruina-gebura-r2",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-gebura-r2.jpg",
+      "inputHash": "d634cc90072e4beb5c20008f13197b3eb05faafe00372db7d34092acf9623e10",
+      "outputHash": "d634cc90072e4beb5c20008f13197b3eb05faafe00372db7d34092acf9623e10",
+      "original": "originals/library-of-ruina/library-of-ruina-gebura-r2.jpg",
+      "originalHash": "689ea4eff0681e3fd68e3fb6357e2dd5de0290e430c40a99e42942b5ff8ff409"
+    },
+    {
+      "id": "library-of-ruina-gebura-r3",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-gebura-r3.jpg",
+      "inputHash": "f95c9488c28812fe429cb6db37afc8b1693c8d043d51a510243d08eb6077e076",
+      "outputHash": "f95c9488c28812fe429cb6db37afc8b1693c8d043d51a510243d08eb6077e076",
+      "original": "originals/library-of-ruina/library-of-ruina-gebura-r3.jpg",
+      "originalHash": "2eb55d40c83a02efe9a3a07a5a649df51863864ce7ddc5743e0359d1593c24aa"
+    },
+    {
+      "id": "library-of-ruina-gebura-r4",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-gebura-r4.jpg",
+      "inputHash": "32b32a0410a63f5d806f682a3e9784dc313578fbb8b10be6c3dfcdfe1d8dfa41",
+      "outputHash": "32b32a0410a63f5d806f682a3e9784dc313578fbb8b10be6c3dfcdfe1d8dfa41",
+      "original": "originals/library-of-ruina/library-of-ruina-gebura-r4.jpg",
+      "originalHash": "d8ed463b4ef25a84336e08f3e62941dc93350917753276c0b6ef400117ed794a"
+    },
+    {
+      "id": "library-of-ruina-chesed-r1",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-chesed-r1.jpg",
+      "inputHash": "9a4f6d78f3fa104482378f8e5dafc21c84f693dfe5473e9eb2f914cb236a8042",
+      "outputHash": "9a4f6d78f3fa104482378f8e5dafc21c84f693dfe5473e9eb2f914cb236a8042",
+      "original": "originals/library-of-ruina/library-of-ruina-chesed-r1.png",
+      "originalHash": "c408df2d9d5d00fa5670ac27f3503ebd8bda5e95dc90299efb1099150d33a11e"
+    },
+    {
+      "id": "library-of-ruina-chesed-r2",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-chesed-r2.jpg",
+      "inputHash": "00b19664994e941e2ec045ef9b199854480d1e9bc11f523ec8ec0c0b5dfbb4ee",
+      "outputHash": "00b19664994e941e2ec045ef9b199854480d1e9bc11f523ec8ec0c0b5dfbb4ee",
+      "original": "originals/library-of-ruina/library-of-ruina-chesed-r2.jpg",
+      "originalHash": "9ee1fdfdc9873e8fd5ffab946b4ad39d6afc6236d870a8a16c3b0e171b79521e"
+    },
+    {
+      "id": "library-of-ruina-chesed-r3",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-chesed-r3.jpg",
+      "inputHash": "6a8feeec52b880950cd4fb5e084b1756d5a61e1ec604bf51e3c386c92197fabe",
+      "outputHash": "6a8feeec52b880950cd4fb5e084b1756d5a61e1ec604bf51e3c386c92197fabe",
+      "original": "originals/library-of-ruina/library-of-ruina-chesed-r3.jpg",
+      "originalHash": "6687276815f5d5a88dbfda76fc3eec9ca3298287c24393643b51fe599158761b"
+    },
+    {
+      "id": "library-of-ruina-chesed-r4",
+      "input": "images/card_jpg/library-of-ruina/library-of-ruina-chesed-r4.jpg",
+      "inputHash": "4484e737357cf7929d8c1e7420943a23e54c0b8d6fe908e1fb2e44c94ca4938d",
+      "outputHash": "4484e737357cf7929d8c1e7420943a23e54c0b8d6fe908e1fb2e44c94ca4938d",
+      "original": "originals/library-of-ruina/library-of-ruina-chesed-r4.png",
+      "originalHash": "6ec199ab23a3d16a8b2405a149a6c0790762e58af813bdee2cb13e2d4d8854bf"
+    },
+    {
+      "id": "black-clover-asta-r1",
+      "input": "images/thumbnail_only/black-clover/black-clover-asta-r1.jpg",
+      "inputHash": "47244361de5c7a148c50fd7618f31cd876c19031014d7acaa19d9f3071cfd0ba",
+      "outputHash": "47244361de5c7a148c50fd7618f31cd876c19031014d7acaa19d9f3071cfd0ba",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-asta-r2",
+      "input": "images/card_jpg/black-clover/black-clover-asta-r2.jpg",
+      "inputHash": "5849c9e1198545a2e7498e797d73331cecb1482d69bbad2be5c9fb1dfdc87fb5",
+      "outputHash": "5849c9e1198545a2e7498e797d73331cecb1482d69bbad2be5c9fb1dfdc87fb5",
+      "original": "originals/black-clover/black-clover-asta-r2.png",
+      "originalHash": "b5f2af92a5fc5659de4f829c0fb51e3f0375e7352e632abdfaa4769fbe3c8190"
+    },
+    {
+      "id": "black-clover-asta-r3",
+      "input": "images/card_jpg/black-clover/black-clover-asta-r3.jpg",
+      "inputHash": "fab66a4ba730c10bb269285b8bb0a606c259bf1e9a7b4922201771b432d545d9",
+      "outputHash": "fab66a4ba730c10bb269285b8bb0a606c259bf1e9a7b4922201771b432d545d9",
+      "original": "originals/black-clover/black-clover-asta-r3.jpg",
+      "originalHash": "7ea2a041b560c16f3e9ece0d171be69efabf8b0b415954dfaa5c91a2d7be510a"
+    },
+    {
+      "id": "black-clover-asta-r4",
+      "input": "images/card_jpg/black-clover/black-clover-asta-r4.jpg",
+      "inputHash": "1b322191e62bea7e3011f61355831461c1e3a73594061f5a50ef8e6ca0c3c6bd",
+      "outputHash": "1b322191e62bea7e3011f61355831461c1e3a73594061f5a50ef8e6ca0c3c6bd",
+      "original": "originals/black-clover/black-clover-asta-r4.jpg",
+      "originalHash": "da05ada1d30459b74094548d330be6665b9f09c01cee06a133ef1d5aa2c37f94"
+    },
+    {
+      "id": "black-clover-noelle-r1",
+      "input": "images/thumbnail_only/black-clover/black-clover-noelle-r1.jpg",
+      "inputHash": "6d109a3f7be1632eb2a692cd9ab4e97bda559a2d9ba977aa9d40ec0260d9edcf",
+      "outputHash": "6d109a3f7be1632eb2a692cd9ab4e97bda559a2d9ba977aa9d40ec0260d9edcf",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-noelle-r2",
+      "input": "images/card_jpg/black-clover/black-clover-noelle-r2.jpg",
+      "inputHash": "bb0009dff3d889008316c9e2762a221d28bcf12b16bdc90a2f9eaf87498d1e5a",
+      "outputHash": "bb0009dff3d889008316c9e2762a221d28bcf12b16bdc90a2f9eaf87498d1e5a",
+      "original": "originals/black-clover/black-clover-noelle-r2.jpg",
+      "originalHash": "9eff6bd40fa75b5084df9b54b406e53e373873f7703ca34c4298d36db28cf6d9"
+    },
+    {
+      "id": "black-clover-noelle-r3",
+      "input": "images/thumbnail_only/black-clover/black-clover-noelle-r3.jpg",
+      "inputHash": "03423152fb25c094dce0b64976d27d5475d3fe2feea75c4925d9e31ecf565d6e",
+      "outputHash": "03423152fb25c094dce0b64976d27d5475d3fe2feea75c4925d9e31ecf565d6e",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-noelle-r4",
+      "input": "images/thumbnail_only/black-clover/black-clover-noelle-r4.jpg",
+      "inputHash": "315d81a55179b67e48fde9aa88619d7a46f930f01c3eab18acd21c27679aaf48",
+      "outputHash": "315d81a55179b67e48fde9aa88619d7a46f930f01c3eab18acd21c27679aaf48",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-luck-r1",
+      "input": "images/thumbnail_only/black-clover/black-clover-luck-r1.jpg",
+      "inputHash": "d39cfa40dda42f6b72ff97f7f4af114f61c6d9cece84bdab3e10e53ff074c826",
+      "outputHash": "d39cfa40dda42f6b72ff97f7f4af114f61c6d9cece84bdab3e10e53ff074c826",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-luck-r2",
+      "input": "images/thumbnail_only/black-clover/black-clover-luck-r2.jpg",
+      "inputHash": "4d3880560d964845643c6a2605bd231783aa0f503c51436883e2f800a78b4076",
+      "outputHash": "4d3880560d964845643c6a2605bd231783aa0f503c51436883e2f800a78b4076",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-luck-r3",
+      "input": "images/thumbnail_only/black-clover/black-clover-luck-r3.jpg",
+      "inputHash": "0cadab5762249a3eef02b8bf4126cce083a7f1dfee679fe2cfe4672cd6f5df74",
+      "outputHash": "0cadab5762249a3eef02b8bf4126cce083a7f1dfee679fe2cfe4672cd6f5df74",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-luck-r4",
+      "input": "images/thumbnail_only/black-clover/black-clover-luck-r4.jpg",
+      "inputHash": "2d449afcb72e13e49ee4f84f27157f2159c14578c6d1693fb5099a954e1645be",
+      "outputHash": "2d449afcb72e13e49ee4f84f27157f2159c14578c6d1693fb5099a954e1645be",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-yami-r1",
+      "input": "images/thumbnail_only/black-clover/black-clover-yami-r1.jpg",
+      "inputHash": "26efe98a3d8a9664ebeded233008925cc88885aec80885a4c35bc36b6fd4ce2e",
+      "outputHash": "26efe98a3d8a9664ebeded233008925cc88885aec80885a4c35bc36b6fd4ce2e",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-yami-r2",
+      "input": "images/thumbnail_only/black-clover/black-clover-yami-r2.jpg",
+      "inputHash": "2eb468ea79a03f69c4bd913962bee6c7ab351da7f148fe14906f3ed04105dadf",
+      "outputHash": "2eb468ea79a03f69c4bd913962bee6c7ab351da7f148fe14906f3ed04105dadf",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-yami-r3",
+      "input": "images/thumbnail_only/black-clover/black-clover-yami-r3.jpg",
+      "inputHash": "0eee006ff95994597a758c24000f0997f7c794130200127df16928191757435c",
+      "outputHash": "0eee006ff95994597a758c24000f0997f7c794130200127df16928191757435c",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-yami-r4",
+      "input": "images/thumbnail_only/black-clover/black-clover-yami-r4.jpg",
+      "inputHash": "8c2d083b4341c1208201bde8f2dd983e43b997479abb86ee6409d7ac496c406a",
+      "outputHash": "8c2d083b4341c1208201bde8f2dd983e43b997479abb86ee6409d7ac496c406a",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-yuno-r1",
+      "input": "images/thumbnail_only/black-clover/black-clover-yuno-r1.jpg",
+      "inputHash": "0cb92c1d9b8e3117b362a06aa116eff32b851bce97d7ef73dfebe95235cb3c9d",
+      "outputHash": "0cb92c1d9b8e3117b362a06aa116eff32b851bce97d7ef73dfebe95235cb3c9d",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-yuno-r2",
+      "input": "images/thumbnail_only/black-clover/black-clover-yuno-r2.jpg",
+      "inputHash": "0ee62841ae95314a687abc58b0577a815a8b7c23edcef5ee60c74104cb7f055c",
+      "outputHash": "0ee62841ae95314a687abc58b0577a815a8b7c23edcef5ee60c74104cb7f055c",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-yuno-r3",
+      "input": "images/thumbnail_only/black-clover/black-clover-yuno-r3.jpg",
+      "inputHash": "6337bf03e7bda140a954d60dee7aec796f855dab834404618fca2a232be8fcc3",
+      "outputHash": "6337bf03e7bda140a954d60dee7aec796f855dab834404618fca2a232be8fcc3",
+      "original": null,
+      "originalHash": null
+    },
+    {
+      "id": "black-clover-yuno-r4",
+      "input": "images/thumbnail_only/black-clover/black-clover-yuno-r4.jpg",
+      "inputHash": "eaed10d61fe651ff63e7def049cb0e51cc1ca551db82b878e468a1abc4ed8838",
+      "outputHash": "eaed10d61fe651ff63e7def049cb0e51cc1ca551db82b878e468a1abc4ed8838",
+      "original": null,
+      "originalHash": null
+    }
+  ]
+}

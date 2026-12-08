@@ -30,3 +30,10 @@ test('teardown removes history listeners and rejects future actions',()=>{
 test('game home replaces route and can refresh the adapter without extra history',()=>{
  const x=setup('#/gacha');x.nav.mount();x.nav.navigate('library',{replace:true,force:true,restore:false});assert.equal(x.writes[0][0],'replace');assert.equal(x.calls.at(-1)[2].restore,false);assert.equal(x.nav.menuScreen,'library');
 });
+
+test('quest route opens directly and history restores the library',()=>{
+ const x=setup('#/quests');x.nav.mount();assert.equal(x.nav.menuScreen,'quests');assert.deepEqual(x.writes,[]);
+ assert.ok(x.nav.navigate('gacha'));assert.ok(x.nav.navigate('quests'));
+ x.host.location.hash='#/library';x.host.dispatchEvent(new Event('popstate'));
+ assert.equal(x.nav.menuScreen,'library');
+});

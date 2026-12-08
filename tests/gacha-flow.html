@@ -1,20 +1,22 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAY 8–10 격리 추첨·공개·결과 검증</title>
-<link rel="stylesheet" href="../next-stage/style.css"><link rel="stylesheet" href="../next-stage/ui-system.css"><link rel="stylesheet" href="../next-stage/gacha.css?v=20261108-day13">
+<link rel="stylesheet" href="../next-stage/style.css"><link rel="stylesheet" href="../next-stage/ui-system.css"><link rel="stylesheet" href="../next-stage/gacha.css?v=20261111-r4">
 <style>#home{display:block;padding:16px}#controls{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:white}#controls button,#reveal-controls button{min-height:44px}#reveal-controls{display:flex;flex-wrap:wrap;gap:8px;padding:12px}html.zoomed #home{zoom:2}#intro-trace,#evidence{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px}</style>
 <div id="controls"><button id="seed">시험 데이터: v1 잔액 3,000</button><button id="zero">시험 데이터: 초기 0</button><button id="corrupt">시험 데이터: 손상</button><button id="future">시험 데이터: 미래 버전</button><label><input id="fail" type="checkbox">쓰기 실패</label><label><input id="delay" type="checkbox">잠금 3초 지연</label><label><input id="zoom" type="checkbox">CSS 200% 확대</label><label><input id="motion" type="checkbox">효과 OFF</label><button id="show">메뉴 다시 열기</button></div>
 <div id="intro-controls"><label><input id="observe" type="checkbox">연출 관찰 10배 시간 (시험 전용)</label><label><input id="intro-error" type="checkbox">집중 단계 연출 오류 (시험 전용)</label><label><input id="mid-off" type="checkbox">600ms 후 효과 OFF (시험 전용)</label></div>
 <div id="reveal-controls"><button data-fixed="R2">고정 R2 저장</button><button data-fixed="R3">고정 R3 저장</button><button data-fixed="R4">고정 R4 저장</button><button data-fixed="ten">고정 10장 저장</button><label><input id="reveal-error" type="checkbox">카드 공개 오류</label><label><input id="reveal-off" type="checkbox">공개 100ms 후 효과 OFF</label><label><input id="reveal-exit" type="checkbox">공개 후 메뉴 이탈</label></div>
+<div><label><input id="r4-observe" type="checkbox">4성 컷신 관찰 10배 (시험 전용)</label><label><input id="r4-error" type="checkbox">4성 컷신 오류 (시험 전용)</label><label><input id="r4-off" type="checkbox">4성 컷신 도중 효과 OFF (시험 전용)</label></div>
 <div id="result-controls"><label><input id="owned" type="checkbox">고정 데이터에 이전 R2 획득 포함</label><label><input id="replay" type="checkbox" checked>고정 결과 공개 재연출 (시험 전용)</label><button id="append">다른 탭 시험: 후속 R4 기록 추가</button><button data-fixed="retired">긴 폐기 카드 ID 저장</button></div>
 <p>시험 전용 키 rhythm-next-day7-flow-fixture만 사용합니다. 운영 기록·잔액을 읽거나 변경하지 않습니다.</p><pre id="intro-trace" aria-label="연출 시험 기록"></pre>
 <div id="home" class="menu-shell"><main id="gacha-screen" class="gacha-screen"></main></div><pre id="evidence" aria-label="시험 저장 요약"></pre>
 <script type="module">
-import {mountGachaView} from '../next-stage/gacha/view.mjs?v=20261108-day13';
+import {mountGachaView} from '../next-stage/gacha/view.mjs?v=20261111-r4';
 import {createWalletStore} from '../next-stage/gacha/wallet-storage.mjs?v=20261108-day13';
 import {createDrawService} from '../next-stage/gacha/draw-service.mjs?v=20261108-day13';
+import {R4_TIMING} from '../next-stage/gacha/r4-cutscene.mjs?v=20261111-r4';
 import {INTRO_TIMING} from '../next-stage/gacha/intro-sequence.mjs?v=20261108-day13';
 import {drawTransaction} from '../next-stage/gacha/acquisition-history.mjs?v=20261108-day13';
 const key='rhythm-next-day7-flow-fixture',$=id=>document.getElementById(id);
-let writes=0,rolls=0,confirms=0,fixedRequestId=null;const phases=[],visibility=[],revealed=[];
+let writes=0,rolls=0,confirms=0,fixedRequestId=null;const phases=[],visibility=[],revealed=[],special=[];
 const storage={getItem:k=>localStorage.getItem(k),setItem(k,v){if($('fail').checked){$('fail').checked=false;throw new DOMException('fixture quota','QuotaExceededError');}localStorage.setItem(k,v);writes++;}};
 const locks={request:(n,o,fn)=>navigator.locks.request(n,o,async()=>{if($('delay').checked)await new Promise(r=>setTimeout(r,3000));return fn();})};
 const store=createWalletStore({key,storage,locks});
@@ -22,8 +24,9 @@ const drawService=createDrawService({store,idFactory:()=>fixedRequestId??crypto.
 // Presentation-only replay of a PRE-SAVED fixed receipt. No changed override in production.
 drawService.confirm=async()=>{confirms++;const r=await originalConfirm();return fixedRequestId&&r.ok&&$('replay').checked?{...r,changed:true}:r;};
 const timing=Object.fromEntries(Object.keys(INTRO_TIMING).map(phase=>[phase,0]));for(const phase of Object.keys(timing))Object.defineProperty(timing,phase,{get:()=>INTRO_TIMING[phase]*($('observe').checked?10:1)});
-const trace=()=>{$('intro-trace').textContent=JSON.stringify({writes,rolls,confirms,phases,visibility,revealed});};
-const view=mountGachaView($('gacha-screen'),()=>{view.setVisible(false);$('gacha-screen').hidden=true;},{walletStore:store,drawService,effects:()=>!$('motion').checked,introOptions:{timing,beforeStage(phase){phases.push(phase);trace();if(phase==='gathering'&&$('intro-error').checked)throw Error('DAY8 fixture presentation failure');}},revealOptions:{beforeCard(card,ctx){revealed.push({cardId:card.cardId,rarity:card.rarity,index:ctx.index});trace();if($('reveal-error').checked)throw Error('DAY9 fixture presentation failure');if($('reveal-off').checked)setTimeout(()=>{$('motion').checked=true;view.syncMotion();},100);if($('reveal-exit').checked)setTimeout(()=>{view.setVisible(false);$('gacha-screen').hidden=true;},100);}}});
+const r4Timing={};for(const phase of Object.keys(R4_TIMING))Object.defineProperty(r4Timing,phase,{get:()=>R4_TIMING[phase]*($('r4-observe').checked?10:1)});
+const trace=()=>{$('intro-trace').textContent=JSON.stringify({writes,rolls,confirms,phases,visibility,revealed,special});};
+const view=mountGachaView($('gacha-screen'),()=>{view.setVisible(false);$('gacha-screen').hidden=true;},{walletStore:store,drawService,effects:()=>!$('motion').checked,introOptions:{timing,beforeStage(phase){phases.push(phase);trace();if(phase==='gathering'&&$('intro-error').checked)throw Error('DAY8 fixture presentation failure');}},revealOptions:{r4Timing,beforeSpecial(phase,card,ctx){special.push({phase,index:ctx.index,rarity:card.rarity});trace();if($('r4-error').checked)throw Error('R4 fixture error');if(phase==='focusing'&&$('r4-off').checked)setTimeout(()=>{$('motion').checked=true;view.syncMotion();},100);},beforeCard(card,ctx){revealed.push({cardId:card.cardId,rarity:card.rarity,index:ctx.index});trace();if($('reveal-error').checked)throw Error('DAY9 fixture presentation failure');if($('reveal-off').checked)setTimeout(()=>{$('motion').checked=true;view.syncMotion();},100);if($('reveal-exit').checked)setTimeout(()=>{view.setVisible(false);$('gacha-screen').hidden=true;},100);}}});
 let offTimer;document.addEventListener('click',e=>{if(e.target.closest('[data-confirm]')&&$('mid-off').checked){clearTimeout(offTimer);offTimer=setTimeout(()=>{$('motion').checked=true;document.body.classList.add('reduced');view.syncMotion();},600);}});
 document.addEventListener('visibilitychange',()=>{visibility.push(document.hidden?'hidden':'visible');trace();});
 function show(){if(location.hash!=='#gacha')history.pushState(null,'','#gacha');view.setVisible(true);$('gacha-screen').hidden=false;}

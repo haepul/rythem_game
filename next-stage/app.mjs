@@ -1,3 +1,6 @@
+import {mountQuestScreen} from './gacha/quest-screen.mjs';
+import {browserWalletStore} from './gacha/wallet-storage.mjs?v=20261108-day13';
+import {LIVE_BANNERS} from './gacha/banners.mjs';
 import {TransitionUI,resultTheme} from './transitions-ui.mjs';
 import {SettingsMotion} from './settings-motion.mjs';
 import {PlayHUD} from './play-hud.mjs?v=20261029-ap-combo';
@@ -5,7 +8,7 @@ import {albumArt} from './covers.mjs';
 import {Engine,rank,clamp} from './core.mjs';
 import {Stage} from './renderer.mjs?v=20261124-stage';
 import {MenuNavigation} from './menu-navigation.mjs';
-import {mountGachaView} from './gacha/view.mjs?v=20261108-day13';
+import {mountGachaView} from './gacha/view.mjs?v=20261111-r4';
 const $=id=>document.getElementById(id),audio=window.rhythmAudio;
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{toast('이 브라우저에서는 기록을 저장할 수 없습니다.');}};
@@ -30,7 +33,7 @@ function entry(){return songs[selected]?.charts?.[level+'-'+length];}
 let menuScreen='library',menuAnimation=null,restoreFrame=0,libraryFocus=null,libraryScroll=0,libraryWindowY=0;
 function updateMenuSelection(){
  document.querySelectorAll('[data-view]').forEach(b=>{const active=menuScreen==='library'&&b.dataset.view===view;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
- const button=document.querySelector('[data-screen="gacha"]');button.classList.toggle('active',menuScreen==='gacha');button.setAttribute('aria-pressed',String(menuScreen==='gacha'));
+ for(const button of document.querySelectorAll('.rail [data-screen]')){const active=menuScreen===button.dataset.screen;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));}
 }
 function catalogControls(){
  const ready=!!entry();$('start').disabled=!ready;$('practice').disabled=!ready;$('favorite').disabled=!ready;
@@ -71,7 +74,7 @@ function setStageJacket(path){
 }
 async function start(isPractice){if(!entry()||(state==='HOME'&&menuScreen!=='library'))return;menuAnimation?.cancel();cancelAnimationFrame(restoreFrame);mouseHeld=false;const token=++generation;practice=isPractice;state='LOADING';scheduleFrame();transitions.reset();$('loading').dataset.status='idle';$('loading-mode').textContent=`${level.toUpperCase()} · ${length==='verse'?'1절':'전체 곡'}${practice?' · PRACTICE':''}`;audio.setInputEnabled(false);closeDialogs();audio.unlock();$('loading-title').textContent=songs[selected].song;$('loading-message').textContent='음악과 채보를 불러오는 중입니다';$('retry-load').hidden=true;$('load-progress').removeAttribute('value');$('loading').showModal();try{const [loaded]=await Promise.all([getChart(entry().file),audio.prepare(songs[selected].audio),initStage()]);if(token!==generation)return;if(audio.status!=='ready')throw Error(audio.error||'오디오를 준비하지 못했습니다.');if(!audio.unlocked)throw Error('브라우저 오디오가 잠겨 있습니다. 다시 시도를 눌러 주세요.');data=clipData(loaded,Math.min(loaded.duration,audio.duration));engine=new Engine(data,practice,settings.flick);stage.theme(songs[selected].accent);$('stage-wrap').style.setProperty('--stage-color',`rgb(${songs[selected].colors[1].map(c=>Math.round(c*.65)).join(',')})`);setStageJacket(albumArt[songs[selected].id]);const playingArt=$('playing-art');if(playingArt)playingArt.innerHTML=cover(songs[selected],true);$('playing-title').textContent=songs[selected].song;$('playing-level').textContent=`${level.toUpperCase()} · ${data.bpm.toFixed(1)} BPM`;$('life-label').textContent=practice?'PRACTICE':'LIFE';$('home').hidden=true;$('result').hidden=true;$('play').hidden=false;$('loading').close();$('count-in').hidden=false;const countdown=clamp(240/Math.max(40,data.bpm),1,4.5),lead=Math.max(.45,.55/settings.speed*2);data.countdown=countdown;data.lead=lead;audio.volume=settings.volume;if(!audio.play(countdown+lead))throw Error('음악을 시작하지 못했습니다. 다시 시도해 주세요.');state='COUNTDOWN';hud.reset();lastGrade='';lastCombo=0;lastHud=0;}catch(error){if(token!==generation)return;state='LOADING';audio.setInputEnabled(false);audio.pause();$('loading-title').textContent='잠시, 무대를 준비하지 못했어요';$('loading-message').textContent=error.message;$('loading').dataset.status='error';$('retry-load').hidden=false;if(!$('loading').open)$('loading').showModal();}}
 function finish(failed=false){state='RESULT';audio.setInputEnabled(false);audio.pause();engine.clear();$('play').hidden=true;$('result').hidden=false;const a=engine.total?engine.hitScore/engine.total:0,r=rank(a),ap=engine.total>0&&engine.counts.PERFECT===engine.total,fc=!engine.counts.MISS&&engine.counts.PERFECT+engine.counts.GREAT===engine.total;
- if(!practice&&!failed){const previous=records[selected],order={F:0,C:1,B:2,A:3,S:4};records[selected]={grade:previous&&order[previous.grade]>order[r]?previous.grade:r,fc:fc||previous?.fc||false,score:Math.max(previous?.score||0,engine.score)};save('rhythm-next-records',records);}
+ if(!practice&&!failed){const previous=records[selected],order={F:0,C:1,B:2,A:3,S:4};records[selected]={ap:(ap||previous?.ap===true),grade:previous&&order[previous.grade]>order[r]?previous.grade:r,fc:fc||previous?.fc||false,score:Math.max(previous?.score||0,engine.score)};save('rhythm-next-records',records);if(!previous || (fc&&!previous.fc) || (ap&&!previous.ap))toast('라이브 업적 달성! 가챠에서 크리스탈을 받으세요.');}
  Object.assign($('result').dataset,resultTheme(failed,ap,fc));$('result').querySelector('.result-heading .eyebrow').textContent=failed?'TRY AGAIN, YOUR STAGE AWAITS.':'YOU MADE IT.';$('result-heading').innerHTML=failed?'Game over<span>.</span>':'Stage clear<span>.</span>';$('result-song').textContent=songs[selected].song;$('result-mode').textContent=`${level.toUpperCase()} / ${length==='verse'?'1절':'전체 곡'}${practice?' / PRACTICE':''}`;$('result-score').textContent=engine.score.toLocaleString();$('award').textContent=ap?'ALL PERFECT':fc?'FULL COMBO':'';for(const key of ['perfect','great','miss'])$(key).textContent=engine.counts[key.toUpperCase()];$('max-combo').textContent=engine.maxCombo;$('accuracy').textContent=a.toFixed(1)+'%';$('rank').textContent=failed?'F':r;$('result-message').textContent=practice?'연습 모드 · 기록은 저장되지 않습니다':failed?'다시 도전해 볼까요?':'나만의 리듬으로 완성한 무대.';}
 // Canvas-only mouse input; touch/pen and keyboard use the original DOM timestamp bridge.
 let mouseHeld=false;function mouseEvent(e,action){if(e.pointerType!=='mouse'||state!=='PLAY')return;const rect=$('canvas').getBoundingClientRect(),x=(e.clientX-rect.left)*800/rect.width,y=(e.clientY-rect.top)*480/rect.height;if(action==='down'){mouseHeld=true;try{$('canvas').setPointerCapture(e.pointerId);}catch{}}if(mouseHeld)audio.queueInput(['pointer',action,'mouse',x,y,audio.eventTime(e)]);if(action==='up'||action==='cancel')mouseHeld=false;}
@@ -81,17 +84,20 @@ function frame(stamp){frameRequest=0;if(['HOME','RESULT','PAUSED'].includes(stat
  if(engine.hp<=0&&!practice)finish(true);else if(now>data.duration+.35){if(engine.total>0&&engine.counts.PERFECT===engine.total){state='CLEAR';clearStarted=stamp;audio.setInputEnabled(false);$('count-in').textContent='ALL PERFECT';$('count-in').classList.add('celebration');$('count-in').hidden=false;}else finish();}}
 motionPreference.addEventListener('change',applySettings);
 // Mount navigation before catalog I/O. A failed song fetch must not block menus.
-const libraryPanel=$('library-screen'),gachaPanel=$('gacha-screen');
+const libraryPanel=$('library-screen'),gachaPanel=$('gacha-screen'),questPanel=$('quests-screen');
+const walletStore=browserWalletStore(window),questView=mountQuestScreen(questPanel,walletStore,()=>records);
 function rememberLibraryFocus(e){if(libraryPanel.contains(e.target))libraryFocus=e.target;}
 libraryPanel.addEventListener('focusin',rememberLibraryFocus);
 const navigation=new MenuNavigation({canNavigate:()=>state==='HOME',onChange(next,previous,options){
  settingsMotion.cancel();for(const id of ['settings','help'])if($(id).open)$(id).close();
  menuAnimation?.cancel();cancelAnimationFrame(restoreFrame);
- if(previous==='library'&&next==='gacha'){libraryScroll=$('song-grid').scrollTop;libraryWindowY=window.scrollY;}
+ if(previous==='library'&&next!=='library'){libraryScroll=$('song-grid').scrollTop;libraryWindowY=window.scrollY;}
  menuScreen=next;libraryPanel.hidden=next!=='library';gachaPanel.hidden=next!=='gacha';
+ questPanel.hidden=next!=='quests';
  gachaView.setVisible(next==='gacha');
+ if(next==='quests')questView.refresh();
  $('library-footer').hidden=next!=='library';updateMenuSelection();
- if(next==='gacha'){$('gacha-title').focus({preventScroll:true});window.scrollTo(0,0);}
+ if(next!=='library'){$(next==='quests'?'quests-title':'gacha-title').focus({preventScroll:true});window.scrollTo(0,0);}
  else if(options.force){$('search').focus({preventScroll:true});}
  else if(options.restore!==false){
   restoreFrame=requestAnimationFrame(()=>{if(menuScreen!=='library'||state!=='HOME')return;
@@ -100,20 +106,22 @@ const navigation=new MenuNavigation({canNavigate:()=>state==='HOME',onChange(nex
   });
  }
  if(visualEffects()){
-  const panel=next==='gacha'?gachaPanel:libraryPanel;
+  const panel=next==='quests'?questPanel:next==='gacha'?gachaPanel:libraryPanel;
   const duration=parseFloat(getComputedStyle(panel).getPropertyValue('--ui-normal'))||0;
   if(duration)menuAnimation=panel.animate([{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration,easing:'cubic-bezier(.2,.8,.2,1)'});
  }
 }});
-const gachaView=mountGachaView(gachaPanel,()=>navigation.navigate('library'),{effects:visualEffects});
+const gachaView=mountGachaView(gachaPanel,()=>navigation.navigate('library'),{walletStore,banners:LIVE_BANNERS,effects:visualEffects,getRecords:()=>records});
 const gachaButton=document.querySelector('[data-screen="gacha"]');
+const questButton=document.querySelector('.rail [data-screen="quests"]');
+const openQuests=()=>navigation.navigate('quests');questButton.addEventListener('click',openQuests);
 const openGacha=()=>navigation.navigate('gacha');gachaButton.addEventListener('click',openGacha);
 function stopMenuMotion(){if(!visualEffects())menuAnimation?.cancel();gachaView.syncMotion();}
 motionPreference.addEventListener('change',stopMenuMotion);$('effects').addEventListener('input',stopMenuMotion);
-function teardownMenu(){navigation.destroy();gachaView.destroy();menuAnimation?.cancel();cancelAnimationFrame(restoreFrame);
+function teardownMenu(){navigation.destroy();questView.destroy();questButton.removeEventListener('click',openQuests);gachaView.destroy();menuAnimation?.cancel();cancelAnimationFrame(restoreFrame);
  libraryPanel.removeEventListener('focusin',rememberLibraryFocus);gachaButton.removeEventListener('click',openGacha);
  motionPreference.removeEventListener('change',stopMenuMotion);$('effects').removeEventListener('input',stopMenuMotion);}
 window.addEventListener('pagehide',e=>{gachaView.setVisible(false);if(!e.persisted)teardownMenu();});
-window.addEventListener('pageshow',e=>{if(e.persisted)gachaView.setVisible(state==='HOME'&&menuScreen==='gacha');});
+window.addEventListener('pageshow',e=>{if(e.persisted){gachaView.setVisible(state==='HOME'&&menuScreen==='gacha');if(menuScreen==='quests')questView.refresh();}});
 applySettings();catalogControls();navigation.mount();
 try{const response=await fetch('data/catalog.json');if(!response.ok)throw Error('곡 목록을 불러오지 못했습니다.');const catalog=await response.json();if(!Array.isArray(catalog))throw Error('곡 목록 형식이 올바르지 않습니다.');songs=catalog;renderLibrary();renderDetail();if(!songs.length)$('song-title').textContent='등록된 곡이 없습니다';catalogControls();}catch(e){catalogControls();$('song-title').textContent='곡 목록을 불러오지 못했습니다';toast(e.message);}

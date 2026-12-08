@@ -1,5 +1,6 @@
 // HOME menu routing only. No gameplay, audio or persistence dependencies.
-export const menuRoute=hash=>hash==='#/gacha'?'gacha':'library';
+const screens=['library','gacha','quests'];
+export const menuRoute=hash=>screens.find(screen=>hash==='#/'+screen)??'library';
 export class MenuNavigation {
  constructor({host=window,canNavigate,onChange}){
   this.host=host;this.canNavigate=canNavigate;this.onChange=onChange;
@@ -29,7 +30,7 @@ export class MenuNavigation {
   this.apply(screen,{source:'history'});
  }
  navigate(screen,{replace=false,...options}={}){
-  if(!this.mounted||!['library','gacha'].includes(screen)||!this.canNavigate())return false;
+  if(!this.mounted||!screens.includes(screen)||!this.canNavigate())return false;
   if(screen!==this.menuScreen||this.host.location.hash!=='#/'+screen)this.write(screen,replace);
   this.apply(screen,options);return true;
  }

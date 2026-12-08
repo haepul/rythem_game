@@ -1,3 +1,4 @@
+import {characterName,showCharacter} from './character-pool.mjs';
 import {revealTheme} from './reveal-theme.mjs?v=20261108-day13';
 
 // Non-interactive card renderer, reusable by a future inventory view.
@@ -9,8 +10,9 @@ export function createResultCard(doc,card){
  part('span','gacha-result-position',String(card.index+1).padStart(2,'0'));
  if(card.isNew===true){const badge=part('span','gacha-result-new','NEW');badge.setAttribute('role','img');badge.setAttribute('aria-label','NEW · 처음 획득');}
  const symbol=part('span','gacha-result-symbol','◇');symbol.setAttribute('aria-hidden','true');
+ showCharacter(symbol,card.cardId);
  part('strong','gacha-result-rarity',card.rarity??'희귀도 확인 불가');
- part('p','gacha-result-id',card.cardId??'카드 ID 확인 불가');
+ part('p','gacha-result-id',characterName(card.cardId)??'카드 ID 확인 불가');
  return el;
 }
 

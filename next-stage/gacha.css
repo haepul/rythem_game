@@ -34,7 +34,7 @@
 #home.menu-shell [data-screen="gacha"][aria-pressed="true"]::after{content:'✓';position:absolute;right:6px;top:4px;font-size:12px}
 #home.menu-shell .gacha-screen :focus-visible{outline:3px solid var(--ui-focus);outline-offset:4px}
 @media(max-width:760px){
- #home.menu-shell .rail{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr)) 44px;gap:2px;height:auto;min-height:64px;padding:8px max(6px,env(safe-area-inset-right)) 8px max(6px,env(safe-area-inset-left));overflow:visible;align-items:center}
+ #home.menu-shell .rail{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr)) 44px;gap:2px;height:auto;min-height:64px;padding:8px max(6px,env(safe-area-inset-right)) 8px max(6px,env(safe-area-inset-left));overflow:visible;align-items:center}
  #home.menu-shell .rail .nav{width:100%;min-width:0;min-height:44px;padding:6px 1px;gap:5px;flex-direction:column}
  #home.menu-shell .rail .nav small{font-size:7px;letter-spacing:0;white-space:nowrap}
  #home.menu-shell .rail .brand{font-size:28px;letter-spacing:-4px}
@@ -177,6 +177,27 @@ dialog.gacha-dialog:has(.gacha-probabilities) .gacha-dialog-close{flex-shrink:0}
 .gacha-reveal-next:focus-visible{outline:3px solid var(--ui-cyan);outline-offset:3px}
 @media(max-width:480px){.gacha-reveal-stage{min-height:226px}.gacha-reveal-card{min-height:194px;width:min(100%,170px)}.gacha-reveal-particle[data-index="3"],.gacha-reveal-particle[data-index="4"],.gacha-reveal-particle[data-index="5"]{display:none}}
 @media(max-height:450px){.gacha-reveal-stage{min-height:116px;padding:4px}.gacha-reveal-card{min-height:108px;width:min(100%,260px);padding:8px;gap:4px}.gacha-reveal-symbol{font-size:24px}.gacha-reveal-rarity{font-size:var(--ui-text-lg)}.gacha-reveal{padding:8px}dialog.gacha-draw-dialog:has(.gacha-reveal){padding:12px;max-height:calc(100dvh - 24px)}dialog.gacha-draw-dialog:has(.gacha-reveal) header .eyebrow{display:none}dialog.gacha-draw-dialog:has(.gacha-reveal) h2{font-size:22px}dialog.gacha-draw-dialog:has(.gacha-reveal) .ui-button{padding-block:8px}dialog.gacha-draw-dialog:has(.gacha-reveal) .gacha-dialog-close{margin-top:8px}}
+/* Original R4 interlude. Bounded stage, static gradients, finite WAAPI motion. */
+.gacha-r4-scene{position:relative;isolation:isolate;overflow:hidden;border:1px solid #cfc5eb;border-radius:var(--ui-radius-md);background:radial-gradient(ellipse at 50% 46%,#514773 0,#302d4f 50%,#242940 100%);padding:16px;color:#f6faff;text-align:center}
+.gacha-r4-scene .gacha-r4-announcement{font-size:var(--ui-text-sm);color:#e1dcf7;margin:0;line-height:1.5}
+.gacha-r4-art{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;height:260px;max-width:100%;margin:auto;overflow:hidden}
+.gacha-r4-art>*{grid-area:1/1;pointer-events:none}
+.gacha-r4-aura{width:280px;height:260px;border-radius:50%;background:radial-gradient(ellipse,#c9f7f4 0,#c9a6e5 26%,transparent 68%);opacity:0}
+.gacha-r4-frame{width:172px;height:172px;border:1px solid #ddcfff;box-shadow:inset 0 0 0 4px #cbb1ff14,0 0 0 4px #dcfffa0d;transform:rotate(45deg);opacity:0}
+.gacha-r4-frame--inner{width:132px;height:132px;border-color:#baf7ee}
+.gacha-r4-gate{position:relative;width:118px;height:168px;display:flex;filter:none}
+.gacha-r4-leaf{width:50%;height:100%;border:1px solid #f7eeff;background:linear-gradient(145deg,#a6ece3,#e7d2f5 54%,#f6c8e7);opacity:0}
+.gacha-r4-leaf--left{border-radius:8px 0 0 8px}.gacha-r4-leaf--right{border-radius:0 8px 8px 0}
+.gacha-r4-gem{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:76px/1 var(--ui-font);text-shadow:0 2px 5px #69558f;opacity:0}
+.gacha-r4-title{z-index:1;align-self:end;margin-bottom:10px;display:grid;gap:4px;opacity:0}
+.gacha-r4-title span{font:800 11px/1.4 var(--ui-font);letter-spacing:.24em;color:#e9efff}
+.gacha-r4-title strong{font:800 26px/1.2 var(--ui-font);letter-spacing:.24em;color:#f9ebff;text-shadow:0 2px 3px #352643}
+.gacha-r4-particle{position:absolute;left:calc(50% - 3px);top:calc(50% - 3px);width:6px;height:6px;border:1px solid #f5ffff;background:#b9eced;opacity:0}
+.gacha-r4-scene .gacha-r4-caption{font-size:var(--ui-text-sm);color:#d8e8f2;margin:6px 0 0;line-height:1.5}
+@media(max-width:480px){.gacha-r4-scene{padding:12px}.gacha-r4-art{height:240px}.gacha-r4-particle[data-index="3"],.gacha-r4-particle[data-index="4"],.gacha-r4-particle[data-index="5"]{display:none}}
+@media(max-height:450px){.gacha-r4-scene{padding:8px}.gacha-r4-art{height:140px}.gacha-r4-gate{height:106px;width:74px}.gacha-r4-frame{width:104px;height:104px}.gacha-r4-frame--inner{width:76px;height:76px}.gacha-r4-title{margin-bottom:0;justify-self:end;margin-right:12px}.gacha-r4-title strong{font-size:20px}.gacha-r4-gem{font-size:48px}.gacha-r4-scene .gacha-r4-caption{margin-top:2px}dialog.gacha-draw-dialog:has(.gacha-r4-scene){padding:12px}dialog.gacha-draw-dialog:has(.gacha-r4-scene) header .eyebrow{display:none}dialog.gacha-draw-dialog:has(.gacha-r4-scene) h2{font-size:20px}dialog.gacha-draw-dialog:has(.gacha-r4-scene) .gacha-dialog-close{min-height:44px;margin-top:8px;padding-block:8px}}
+@media(prefers-reduced-motion:reduce){.gacha-r4-scene .gacha-r4-art{display:none}}
+.reduced .gacha-r4-scene .gacha-r4-art{display:none}
 /* DAY 10: immutable saved results, non-interactive cards in draw order. */
 dialog.gacha-draw-dialog.gacha-result-mode[open]{width:min(92vw,920px);max-width:calc(100% - 24px);padding-bottom:max(16px,env(safe-area-inset-bottom))}
 dialog.gacha-result-mode .gacha-dialog-content{container-type:inline-size}
@@ -234,3 +255,67 @@ dialog.gacha-collection-dialog .gacha-dialog-content{min-height:72px;overflow:au
 .gacha-exchange-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.gacha-exchange-options button{white-space:normal;overflow-wrap:anywhere;text-align:left}
 @media(max-width:600px){.gacha-inventory-grid,.gacha-exchange-options{grid-template-columns:1fr}.gacha-collection-tools{display:grid;grid-template-columns:1fr}}
 @media(max-height:450px){dialog.gacha-collection-dialog header .eyebrow{display:none}dialog.gacha-collection-dialog h2{font-size:22px}}
+.gacha-character-art {display:block;width:100%;height:100%;object-fit:contain;max-height:10rem}
+.gacha-screen .live-quests {padding:1rem;border-top:1px solid #b5d5ce}
+.live-quests button {min-height:44px}
+.live-quests output {margin-inline-start:.6em}
+@media (min-width: 801px) {
+ #home.menu-shell .gacha-banner-list {max-height:clamp(16rem,42vh,27rem);overflow-y:auto;scrollbar-width:thin}
+}
+
+.gacha-result-symbol:has(.character-face), .gacha-reveal-symbol:has(.character-face) {
+ display:block;width:min(100%,10rem);font-size:1rem;
+}
+.character-face {
+ display:grid;align-content:center;justify-items:center;position:relative;isolation:isolate;
+ width:100%;aspect-ratio:2/3;overflow:hidden;border-radius:.4rem;color:#fff;
+ background:linear-gradient(135deg,#22385a 15%,#476887 49%,#2a405d 50%,#57476e 100%);
+}
+.character-face:before {content:'';position:absolute;inset:9%;border:1px solid #ffffff59;z-index:-1}
+.character-face small {color:#ffedab;letter-spacing:.12em}
+.character-face .gacha-character-art {position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;background:#20283d}
+#home .live-quests {display:flex;gap:.6rem;flex-wrap:wrap}
+dialog:has(#live-quests-title) li,dialog:has(#live-achievements-title) li {padding:.6rem 0}
+#home dialog.gacha-draw-dialog[open]:has(.gacha-r4-scene),
+#home dialog.gacha-draw-dialog[open]:has(.gacha-reveal[data-rarity="R4"]) {
+ position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;
+ box-sizing:border-box;border:0;border-radius:0;background:#060712;color:white;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 16px;
+}
+#home dialog:has(.gacha-r4-scene)>header,#home dialog:has(.gacha-reveal[data-rarity="R4"])>header {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#home dialog:has(.gacha-r4-scene) .gacha-dialog-content {width:100%;max-height:none;background:none}
+#home .gacha-r4-scene {position:relative;background:transparent;min-height:40dvh;border:0;display:grid;place-items:center}
+#home .gacha-r4-scene .gacha-r4-announcement {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#home .gacha-r4-scene .gacha-r4-title {display:none}
+#home .gacha-r4-scene .gacha-r4-art {position:absolute;inset:0;opacity:.18;width:100%;height:100%}
+#home .gacha-r4-scene .gacha-r4-caption {position:relative;z-index:1;color:white;text-align:center;max-width:28em;word-break:keep-all;font:700 clamp(20px,3.5vw,46px)/1.55 var(--ui-font);padding:1rem;opacity:0}
+#home .gacha-r4-scene[data-phase=prism] .gacha-r4-caption {animation:line-appear 1.1s ease-out both}
+#home .gacha-r4-scene[data-phase=opening] .gacha-r4-caption {animation:line-leave .6s ease-in both}
+#home .gacha-r4-scene[data-phase=focusing] .gacha-r4-art {visibility:hidden}
+#home dialog:has(.gacha-r4-scene) .gacha-dialog-close {width:auto;min-width:7rem;position:absolute;bottom:max(1rem,env(safe-area-inset-bottom));right:1rem}
+#home .gacha-reveal[data-rarity="R4"] .character-face {width:min(32dvh,12rem);max-width:100%}
+@keyframes line-appear {from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes line-leave {from{opacity:1}to{opacity:0}}
+
+#home .live-quests .ui-button {min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#home .gacha-reveal[data-rarity="R4"] {background:transparent;border:0}
+#home .gacha-reveal[data-rarity="R4"] .gacha-reveal-progress {color:#cfcee8}
+#home .gacha-reveal[data-rarity="R4"] .gacha-reveal-card {width:min(68vw,42dvh,310px);color:var(--ui-text);min-height:0}
+#home .gacha-reveal[data-rarity="R4"] .gacha-reveal-symbol {width:min(100%,32dvh)}
+#home .gacha-reveal[data-rarity="R4"] .character-face {width:100%}
+#home dialog:has(.gacha-reveal[data-rarity="R4"]) .gacha-reveal-next {width:min(75vw,300px)}
+
+#home dialog:has(.gacha-reveal[data-rarity="R4"]) .gacha-dialog-close {width:min(75vw,300px)}
+#home .gacha-r4-scene[data-phase=prism] .gacha-r4-gate {visibility:hidden}
+
+.character-preview-art .gacha-character-art {object-fit:scale-down}
+#home .quest-list {list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.65rem}
+#home .quest-list li {padding:1rem;border-inline-start:3px solid var(--ui-accent);border-radius:var(--ui-radius-sm);background:var(--ui-soft);overflow-wrap:anywhere}
+#quests-screen output {display:block;margin-top:.6rem}
+.gacha-inventory-grid .gacha-result-card[data-owned="false"] {box-shadow:none}
+
+#quests-screen .quest-list li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.5rem 1rem;background:var(--ui-surface);border:1px solid var(--ui-border);border-inline-start:3px solid var(--ui-selected)}
+#quests-screen .quest-list span {font-size:var(--ui-text-sm);font-weight:700}
+#quests-screen progress {width:100%;max-width:32rem;height:.5rem;accent-color:var(--ui-selected)}
+#quests-screen .quest-list small {color:var(--ui-muted);text-align:end}
+@media(max-width:440px){#quests-screen .quest-list li {gap:.4rem .5rem;padding:.75rem}#quests-screen .quest-list strong {font-size:var(--ui-text-sm)}}

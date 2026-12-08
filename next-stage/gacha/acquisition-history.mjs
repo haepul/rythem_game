@@ -1,5 +1,5 @@
-import {REWARD_VERSION,LEGACY_REWARD_VERSION,rewardRule} from './reward-config.mjs?v=20261108-day13';
-export const drawTransaction=receipt=>({kind:'draw',id:receipt.request.requestId,rewardVersion:REWARD_VERSION});
+import {REWARD_VERSION,LEGACY_REWARD_VERSION,rewardRule,bannerRule} from './reward-config.mjs?v=20261108-day13';
+export const drawTransaction=receipt=>({kind:'draw',id:receipt.request.requestId,rewardVersion:bannerRule(receipt.request.bannerId).version});
 export const legacyDrawTransaction=receipt=>({kind:'draw',id:receipt.request.requestId,rewardVersion:LEGACY_REWARD_VERSION});
 export function acquisitions(wallet){
  const draws=new Map((wallet.receipts??[]).map(r=>[r.request.requestId,r])),exchanges=new Map((wallet.exchanges??[]).map(r=>[r.request.requestId,r]));
@@ -26,4 +26,4 @@ export function rewardBalances(wallet){
  }
  return {balances:result,progress};
 }
-export function bannerRewards(wallet,bannerId,version=REWARD_VERSION){const state=rewardBalances(wallet),rule=rewardRule(version);return {balance:state.balances.get(bannerId)??0,progress:state.progress.get(JSON.stringify([bannerId,version]))??0,threshold:rule.threshold,bonus:rule.bonusStickers};}
+export function bannerRewards(wallet,bannerId,version=bannerRule(bannerId).version){const state=rewardBalances(wallet),rule=rewardRule(version);return {balance:state.balances.get(bannerId)??0,progress:state.progress.get(JSON.stringify([bannerId,version]))??0,threshold:rule.threshold,bonus:rule.bonusStickers};}

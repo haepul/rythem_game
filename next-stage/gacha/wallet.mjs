@@ -2,6 +2,7 @@ import {SCHEMA_VERSION,INITIAL_BALANCE} from './wallet-config.mjs?v=20261108-day
 import {legacyDrawTransaction,rewardBalances} from './acquisition-history.mjs?v=20261108-day13';
 import {rewardRule} from './reward-config.mjs?v=20261108-day13';
 
+import {seriesForVersion} from './character-pool.mjs';
 export const safeAmount=value=>Number.isSafeInteger(value)&&value>=0;
 export const initialWallet=()=>({schemaVersion:SCHEMA_VERSION,balance:INITIAL_BALANCE,claimedGrantIds:[],receipts:[],exchanges:[],transactions:[]});
 const text=v=>typeof v==='string'&&v.trim().length>0;
@@ -16,7 +17,7 @@ export function validReceipt(r){
  return shape(r,'request,results,balanceBefore,balanceAfter,committedAt')&&validDrawRequest(r.request)&&
  safeAmount(r.balanceBefore)&&safeAmount(r.balanceAfter)&&r.balanceBefore-r.request.cost===r.balanceAfter&&safeAmount(r.committedAt)&&
  Array.isArray(r.results)&&r.results.length===r.request.count&&r.results.every(c=>
- shape(c,'cardId,rarity,configVersion,schemaVersion')&&text(c.cardId)&&['R2','R3','R4'].includes(c.rarity)&&c.configVersion===r.request.configVersion&&c.schemaVersion===1);
+ shape(c,'cardId,rarity,configVersion,schemaVersion')&&text(c.cardId)&&(['R2','R3','R4'].includes(c.rarity)||((r.request.configVersion==='character-stage-v1'||seriesForVersion(r.request.configVersion))&&c.rarity==='R1'))&&c.configVersion===r.request.configVersion&&c.schemaVersion===1);
 }
 export function validExchangeRequest(r){
  if(!shape(r,'requestId,bannerId,ruleVersion,cardId,rarity,cost')||!text(r.requestId))return false;

@@ -4,7 +4,8 @@ import {createDrawService,DRAW_ERRORS} from './draw-service.mjs?v=20261108-day13
 import {mountGachaDialog} from './details.mjs?v=20261108-day13';
 import {buildResultModel} from './result-model.mjs?v=20261108-day13';
 import {createResultView} from './result-view.mjs?v=20261108-day13';
-import {createGachaPresentation,createCardRevealView} from './card-reveal.mjs?v=20261108-day13';
+import {createGachaPresentation,createCardRevealView} from './card-reveal.mjs?v=20261111-r4';
+import {createR4CutsceneView} from './r4-cutscene.mjs?v=20261111-r4';
 import {createIntroView} from './intro-view.mjs?v=20261108-day13';
 
 export function mountDrawView(root,{store,getBanner,banners,onReturn=()=>{},service=createDrawService({store}),effects=()=>!root.ownerDocument.body.classList.contains('reduced'),introOptions={},revealOptions={}}){
@@ -34,8 +35,9 @@ export function mountDrawView(root,{store,getBanner,banners,onReturn=()=>{},serv
  returnButton.addEventListener('click',returnToLibrary);
  const paragraph=text=>{const p=doc.createElement('p');p.textContent=text;return p;};
  const art=createIntroView(doc);
+ const specialArt=createR4CutsceneView(doc);
  const cards=createCardRevealView(doc,{onNext:()=>intro.next()});
- intro=createGachaPresentation({timing:introOptions.timing,revealTiming:revealOptions.timing,onError:logIntroError,
+ intro=createGachaPresentation({timing:introOptions.timing,revealTiming:revealOptions.timing,r4Timing:revealOptions.r4Timing,onError:logIntroError,
   onStage(phase,receipt,context){
    if(!visible||disposed||doc.hidden)return;
    if(phase==='entering'){
@@ -46,6 +48,18 @@ export function mountDrawView(root,{store,getBanner,banners,onReturn=()=>{},serv
    host.dataset.state='intro-'+phase;
    introOptions.beforeStage?.(phase); // Injectable presentation fault fixture only.
    return art.stage(phase,receipt,context);
+  },
+  onSpecial(phase,card,context){
+   if(!visible||disposed||doc.hidden)return;
+   if(phase==='focusing'){
+    cards.nextButton.remove();modal.content.replaceChildren(specialArt.element);modal.content.scrollTop=0;
+    modal.content.setAttribute('aria-label','저장된 4성 카드 특별 연출');
+    modal.dialog.querySelector('h2').textContent='4성 · 프리즘 스테이지';
+    close.disabled=false;close.textContent='모두 건너뛰기';close.focus({preventScroll:true});
+   }
+   host.dataset.state='r4-'+phase;
+   revealOptions.beforeSpecial?.(phase,card,context);
+   return specialArt.stage(phase,card,context);
   },
   onCard(card,context){
    if(!visible||disposed||doc.hidden)return;
@@ -151,6 +165,6 @@ export function mountDrawView(root,{store,getBanner,banners,onReturn=()=>{},serv
  host.addEventListener('click',click);modal.content.addEventListener('click',confirm);
  const offStore=store.subscribe(render),offService=service.subscribe(render);
  return {service,refresh:render,syncMotion,closeDialogs(){epoch++;intro.hide();modal.close(false);},setVisible(value){visible=value;listen(value);if(value){shownReceipt=null;resultModel=null;service.restore();render();}else{epoch++;intro.hide();modal.close(false);}},
-  destroy(){if(disposed)return;disposed=true;visible=false;epoch++;listen(false);intro.destroy();art.destroy();cards.destroy();offStore();offService();service.destroy();returnButton.removeEventListener('click',returnToLibrary);modal.destroy();host.removeEventListener('click',click);modal.content.removeEventListener('click',confirm);host.remove();}
+  destroy(){if(disposed)return;disposed=true;visible=false;epoch++;listen(false);intro.destroy();art.destroy();specialArt.destroy();cards.destroy();offStore();offService();service.destroy();returnButton.removeEventListener('click',returnToLibrary);modal.destroy();host.removeEventListener('click',click);modal.content.removeEventListener('click',confirm);host.remove();}
  };
 }

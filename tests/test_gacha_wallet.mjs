@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initialWallet,validateWallet,parseWallet,grantWallet,drawEligibility} from '../next-stage/gacha/wallet.mjs?v=20261108-day13';
 import {createWalletStore,browserWalletStore} from '../next-stage/gacha/wallet-storage.mjs?v=20261108-day13';
-import {WALLET_KEY,TEST_GRANT,DRAW_COST} from '../next-stage/gacha/wallet-config.mjs?v=20261108-day13';
+import {WALLET_KEY,TEST_GRANT,DRAW_COST,FREE_DRAW_GRANT} from '../next-stage/gacha/wallet-config.mjs?v=20261108-day13';
 import {bannerDetails} from '../next-stage/gacha/details.mjs?v=20261108-day13';
 import {BANNERS} from '../next-stage/gacha/banners.mjs?v=20261108-day13';
 
@@ -95,4 +95,17 @@ test('refresh during queued transaction is reconciled after completion',async()=
 test('queued focus refresh does not hide a failed write error',async()=>{
  const f=fixture(),s=f.create();s.refresh();f.writeError=new Error();const p=s.claim();s.refresh();await p;
  assert.equal(s.snapshot.error,'write-failed');assert.equal(s.snapshot.wallet.balance,0);
+});
+
+test('100-draw grant survives reload and concurrent claims after the legacy allowance',async()=>{
+ const f=fixture(),a=f.create(),b=f.create();
+ await a.claim();
+ const claim=store=>store.update(wallet=>grantWallet(wallet,FREE_DRAW_GRANT));
+ const results=await Promise.all([claim(a),claim(b)]);
+ assert.equal(results.filter(result=>result.changed).length,1);
+ assert.equal(FREE_DRAW_GRANT.amount,100*DRAW_COST);
+ const restored=f.create();restored.refresh();
+ assert.equal(restored.snapshot.wallet.balance,TEST_GRANT.amount+100*DRAW_COST);
+ assert.equal((await claim(restored)).changed,false);
+ assert.equal(f.writes,2);
 });

@@ -1,0 +1,6 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>일러스트 오류 복구 fixture</title><link rel="stylesheet" href="../next-stage/ui-system.css"><link rel="stylesheet" href="../next-stage/gacha/illustrations/review.css"><body class="illustration-review"><main><h1>격리 이미지 복구 검사</h1><button id="fail" class="ui-button">이미지 실패 재현</button><div id="image" style="max-width:260px"></div><p>지갑·추첨·저장 접근 없음</p></main><script type="module">
+import {getIllustration} from '../next-stage/gacha/illustrations/catalog.mjs';
+import {createIllustrationImage} from '../next-stage/gacha/illustrations/image-view.mjs';
+const view=createIllustrationImage(document,getIllustration('library-of-ruina-roland-r4'),{review:true,eager:true});document.querySelector('#image').append(view.element);
+document.querySelector('#fail').onclick=()=>view.element.querySelector('img').src='./intentionally-missing-illustration.jpg';
+</script></body></html>

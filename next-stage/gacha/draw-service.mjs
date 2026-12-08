@@ -1,3 +1,4 @@
+import {seriesForVersion} from './character-pool.mjs';
 import {DRAW_COSTS,COST_POLICY_VERSION} from './wallet-config.mjs?v=20261108-day13';
 import {validDrawRequest,sameDrawRequest} from './wallet.mjs?v=20261108-day13';
 import {CARDS} from './cards.mjs?v=20261108-day13';
@@ -20,7 +21,7 @@ export function resolveDrawConfig(bannerId){
  const version=Object.hasOwn(BANNER_DRAW_CONFIG_IDS,bannerId)?BANNER_DRAW_CONFIG_IDS[bannerId]:null;
  const config=version&&Object.hasOwn(DRAW_CONFIGS,version)?DRAW_CONFIGS[version]:null;
  if(!config||config.version!==version)throw new Error('invalid-config');
- return {config,cards:CARDS};
+ return {config,cards:seriesForVersion(version)?.cards??CARDS};
 }
 const fingerprint=({config,cards})=>JSON.stringify({config,cards:cards.map(c=>({id:c.id,rarity:c.rarity}))});
 export function createDrawService({store,resolve=resolveDrawConfig,rng=Math.random,idFactory=()=>globalThis.crypto.randomUUID(),clock=()=>Date.now()}={}){

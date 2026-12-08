@@ -1,3 +1,4 @@
+import {resolveDrawConfig} from '../next-stage/gacha/draw-service.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CARDS} from '../next-stage/gacha/cards.mjs?v=20261108-day13';
@@ -80,7 +81,7 @@ test('all banners disclose the engine config; per-card percentages sum to 100',(
  const p=drawProbabilities(C);assert.deepEqual(p.rarities.map(r=>probabilityLabel(r.weightBps)),['80%','15%','5%']);
  assert.deepEqual(p.cards.map(r=>probabilityLabel(r.numeratorBps,r.denominator)),['40%','40%','7.5%','7.5%','2.5%','2.5%']);
  assert.equal(p.cards.reduce((s,r)=>s+r.numeratorBps/r.denominator,0),10000);
- for(const b of BANNERS){const d=bannerDetails(b.id,BANNERS);assert.equal(d.status,'configured');assert.equal(d.title,b.title);assert.deepEqual(d.rates,p);assert.match(d.rules,/10회 보장 없음/);assert.match(d.rules,/1회 300 \/ 10회 3000/);assert.match(d.probability,/공식 확률이 아닙니다/);}
+ for(const b of BANNERS){const d=bannerDetails(b.id,BANNERS);assert.equal(d.status,'configured');assert.equal(d.title,b.title);const live=resolveDrawConfig(b.id);assert.deepEqual(d.rates,drawProbabilities(live.config,live.cards));assert.match(d.rules,/10회 보장 없음/);assert.match(d.rules,/1회 300 \/ 10회 3000/);assert.match(d.probability,/공식 확률이 아닙니다/);}
  const changed=clone(C);changed.pools[0].weightBps=7000;changed.pools[2].weightBps=1500;
  const d=bannerDetails('demo-mint',BANNERS,{configs:{[C.version]:changed}});assert.equal(d.rates.rarities[0].weightBps,7000);
  assert.equal(drawCards(changed,1,{rng:sequence([.7,0])})[0].rarity,'R3');

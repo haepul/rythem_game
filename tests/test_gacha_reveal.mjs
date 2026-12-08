@@ -10,10 +10,10 @@ function fixture(extra={}){const c=clock(),cards=[],ends=[],errors=[],ready=[];l
  const seq=createGachaPresentation({schedule:c.schedule,unschedule:c.unschedule,onCard:(card,ctx)=>{cards.push({card,ctx});return ()=>cleanup++;},onReady:i=>ready.push(i),onFinish:(r,m)=>ends.push({r,m}),onError:e=>errors.push(e),...extra});
  return {seq,c,cards,ends,errors,ready,get cleaned(){return cleanup;},enter(){for(let i=0;i<3;i++)c.tick();}};
 }
-test('pure frozen themes have distinct border forms; unknown rarity is neutral',()=>{assert.equal(REVEAL_TIMING.card,380);assert.deepEqual(['R2','R3','R4'].map(r=>revealTheme(r).border),['single','double','prism']);for(const x of ['R1',undefined,null,'__proto__'])assert.equal(revealTheme(x).key,'neutral');assert.ok(Object.isFrozen(revealTheme('R4')));});
+test('pure frozen themes have distinct border forms; unknown rarity is neutral',()=>{assert.equal(REVEAL_TIMING.card,380);assert.deepEqual(['R2','R3','R4'].map(r=>revealTheme(r).border),['single','double','prism']);assert.equal(revealTheme('R1').key,'R1');for(const x of ['R0',undefined,null,'__proto__'])assert.equal(revealTheme(x).key,'neutral');assert.ok(Object.isFrozen(revealTheme('R4')));});
 for(const n of [1,10])test(`${n} cards preserve original order, duplicates and receipt; manual reading, no auto advance`,()=>{
  const f=fixture(),r=receipt(n),before=JSON.stringify(r);f.seq.start(r);f.enter();assert.equal(f.cards.length,1);
- for(let i=0;i<n;i++){assert.equal(f.seq.next(),false);f.c.tick();assert.equal(f.c.pending.size,0);assert.equal(f.cards[i].ctx.index,i);assert.equal(f.seq.next(),true);}
+ for(let i=0;i<n;i++){while(f.seq.state.startsWith('r4-'))f.c.tick();assert.equal(f.seq.next(),false);f.c.tick();assert.equal(f.c.pending.size,0);assert.equal(f.cards[i].ctx.index,i);assert.equal(f.seq.next(),true);}
  assert.deepEqual(f.cards.map(x=>x.card),r.results);assert.equal(JSON.stringify(r),before);assert.ok(Object.isFrozen(f.cards[0].card));assert.equal(f.ends.length,1);assert.deepEqual(f.ends[0].r,r);
 });
 test('rapid next is ignored while moving; repeated skip and late deadlines complete once',()=>{const f=fixture();f.seq.start(receipt(10));f.enter();for(let i=0;i<20;i++)f.seq.next();assert.equal(f.cards.length,1);f.c.tick();f.seq.next();for(let i=0;i<20;i++)f.seq.next();assert.equal(f.cards.length,2);f.seq.skip();f.seq.skip();f.c.history.forEach(fn=>fn());assert.equal(f.ends.length,1);assert.equal(f.c.pending.size,0);});
