@@ -49,7 +49,9 @@ export const SERIES = Object.freeze([...seriesNames].map(([id, title]) => {
   return Object.freeze({rarity, weightBps, cardIds:Object.freeze(cardIds)});
  });
  const config = Object.freeze({schemaVersion:1, version, guarantee:'none', pools:Object.freeze(pools)});
- const cover = cards.map(card => artwork.get(card.id)).find(art => art.rarity === 4 && art.assetStatus !== 'thumbnail_only');
+ const cover = id === 'hunter-hunter'
+  ? artwork.get('character/hunter-hunter-hisoka-r4')
+  : cards.map(card => artwork.get(card.id)).find(art => art.rarity === 4 && art.assetStatus !== 'thumbnail_only');
  return Object.freeze({id, title, bannerId, cards, config, cover:imageURL(cover,{review:cover?.assetStatus==='source_jpg'}),
   names:[...new Set(cards.map(card => characterName(card.id)))].join(' · ')});
 }));
