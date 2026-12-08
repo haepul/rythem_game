@@ -49,8 +49,8 @@ export const SERIES = Object.freeze([...seriesNames].map(([id, title]) => {
   return Object.freeze({rarity, weightBps, cardIds:Object.freeze(cardIds)});
  });
  const config = Object.freeze({schemaVersion:1, version, guarantee:'none', pools:Object.freeze(pools)});
- const cover = cards.map(card => artwork.get(card.id)).find(art => art.rarity === 4 && imageURL(art));
- return Object.freeze({id, title, bannerId, cards, config, cover:imageURL(cover),
+ const cover = cards.map(card => artwork.get(card.id)).find(art => art.rarity === 4 && art.assetStatus !== 'thumbnail_only');
+ return Object.freeze({id, title, bannerId, cards, config, cover:imageURL(cover,{review:cover?.assetStatus==='source_jpg'}),
   names:[...new Set(cards.map(card => characterName(card.id)))].join(' · ')});
 }));
 const byVersion = new Map(SERIES.map(series => [series.config.version, series]));

@@ -13,7 +13,7 @@ export const SERIES_BANNERS=Object.freeze(SERIES.map((series,index)=>{
  const theme=['mint','lilac','peach'][index%3];
  return Object.freeze({id:series.bannerId,title:series.title,subtitle:series.names,previewLabel:'1~4성 · 20장',artKey:series.cover?series.id:theme,themeKey:theme});
 }));
-export const LIVE_BANNERS=Object.freeze([...SERIES_BANNERS,...BANNERS]);
+export const LIVE_BANNERS=SERIES_BANNERS;
 export function validateBanners(input, assets=BANNER_ART){
  const banners=[],errors=[],seen=new Set();
  if(!Array.isArray(input))return {banners,errors:['배너 목록은 배열이어야 합니다.']};
